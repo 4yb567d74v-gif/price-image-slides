@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이 옷, 얼마일까요? — 데이터리터러시 기말발표</title>
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+<main class="deck">
+
+<!-- ══ 1. 표지 ══════════════════════════════════════════════════ -->
+<section class="slide cover">
+  <img class="cover-bg" src="images/image_A.png" alt="">
+  <div class="cover-inner">
+    <nav class="nav">
+      <span class="pill">데이터리터러시 기말발표</span>
+      <span class="right">2026</span>
+    </nav>
+    <div style="flex:1"></div>
+    <h1>이 옷,<br>얼마일까요?</h1>
+    <p class="cover-meta">
+      데이터는 상관을, 실험은 인과를 보여준다<br>
+      자극 이미지 [M-01] · Pexels 6044143 · Skylar Kang
+    </p>
+  </div>
+  <span class="timing">20초</span>
+</section>
+
+<!-- ══ 2. 관측 — 18배 ═══════════════════════════════════════════ -->
+<section class="slide">
+  <nav class="nav">
+    <span class="pill">이 옷, 얼마일까요?</span>
+    <ol>
+      <li class="on">시장 데이터</li><li>예측 모델</li><li>교란</li>
+      <li>실험</li><li>결과</li>
+    </ol>
+    <span class="right">02 / 07</span>
+  </nav>
+  <div class="body">
+    <div class="split wide-right">
+      <div>
+        <span class="tag obs">관측</span>
+        <h2>같은 티셔츠인데<br>브랜드별 중앙값이<br>18배 갈린다</h2>
+        <p class="lead muted">
+          명품 편집숍 두 곳의 상품 <strong>67,706개</strong>.<br>
+          티셔츠만 추려 브랜드별 가격 중앙값을 비교했습니다.
+        </p>
+        <p class="muted">상품이 10개 미만인 브랜드는 중앙값이 흔들려 제외했습니다.</p>
+      </div>
+      <div class="chart-card">
+        <img src="figures/f_rq1_tshirt.png" alt="티셔츠 브랜드별 가격 중앙값 — 최고 Burberry 702 EUR, 최저 Praying 39 EUR, 18.12배 차이">
+      </div>
+    </div>
+  </div>
+  <div class="source">
+    <span>[D-01] Kaggle SSENSE · [D-02] Hugging Face DBQ Net-a-Porter (2023-11-17)</span>
+    <span class="n">02_market.ipynb · rq1 셀</span>
+  </div>
+  <span class="timing">28초</span>
+</section>
+
+<!-- ══ 3. 관측 — 모델 ═══════════════════════════════════════════ -->
+<section class="slide">
+  <nav class="nav">
+    <span class="pill">이 옷, 얼마일까요?</span>
+    <ol>
+      <li>시장 데이터</li><li class="on">예측 모델</li><li>교란</li>
+      <li>실험</li><li>결과</li>
+    </ol>
+    <span class="right">03 / 07</span>
+  </nav>
+  <div class="body">
+    <div class="split wide-right">
+      <div>
+        <span class="tag obs">관측</span>
+        <h2>모델도 브랜드 칸을<br>가장 많이 본다</h2>
+        <p class="figure-number">0.74<span class="unit">→ 0.30</span></p>
+        <p class="figure-caption">브랜드를 빼면 test R²가 이만큼 떨어집니다</p>
+        <p class="muted" style="margin-top:16px">
+          R²는 <strong>그냥 평균으로 찍는 것보다 얼마나 나은가</strong>를 0~1로 나타낸 점수입니다.
+          브랜드를 빼니 절반 이하가 됐습니다.
+        </p>
+      </div>
+      <div class="chart-card">
+        <img src="figures/f_model.png" alt="모델 비교 — 기준선 0.239, 브랜드 제외 0.303, 전체 0.743, 소재 제외 0.743">
+      </div>
+    </div>
+  </div>
+  <div class="source">
+    <span>랜덤포레스트 300그루 · train/test 8:2 · random_state=42 · 로그 가격 기준 R²</span>
+    <span class="n">03_model.ipynb · compare 셀</span>
+  </div>
+  <span class="timing">28초</span>
+</section>
+
+<!-- ══ 4. 관측 — 교란 (다이어그램) ══════════════════════════════ -->
+<section class="slide">
+  <nav class="nav">
+    <span class="pill">이 옷, 얼마일까요?</span>
+    <ol>
+      <li>시장 데이터</li><li>예측 모델</li><li class="on">교란</li>
+      <li>실험</li><li>결과</li>
+    </ol>
+    <span class="right">04 / 07</span>
+  </nav>
+  <div class="body">
+    <div class="split wide-left">
+      <figure class="diagram">
+        <svg viewBox="0 0 640 286" role="img"
+             aria-label="관측에서는 브랜드가 소재·봉제·유통과 한 덩어리로 묶여 가격에 닿기 때문에 무엇이 움직였는지 가를 수 없다. 실험에서는 배경 톤 하나만 떼어 가격으로 간다.">
+          <defs>
+            <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5"
+                    markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+            </marker>
+            <marker id="ar-a" viewBox="0 0 10 10" refX="9" refY="5"
+                    markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#5b9bd5"/>
+            </marker>
+          </defs>
+
+          <!-- ── 관측 ── -->
+          <text x="0" y="12" font-size="12" font-weight="700" fill="currentColor"
+                letter-spacing="1.6">관측</text>
+
+          <rect x="0" y="26" width="206" height="104" rx="4"
+                fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <text x="103" y="48" font-size="11.5" text-anchor="middle" fill="currentColor"
+                opacity="0.7">한 덩어리로 움직인다</text>
+          <text x="103" y="73" font-size="15" text-anchor="middle" fill="currentColor"
+                font-weight="600">브랜드</text>
+          <text x="103" y="95" font-size="13" text-anchor="middle" fill="currentColor"
+                opacity="0.78">소재 · 봉제</text>
+          <text x="103" y="115" font-size="13" text-anchor="middle" fill="currentColor"
+                opacity="0.78">유통 · 매장</text>
+
+          <text x="286" y="64" font-size="11.5" text-anchor="middle" fill="currentColor"
+                opacity="0.75">함께 움직인다</text>
+          <line x1="212" y1="78" x2="358" y2="78" stroke="currentColor"
+                stroke-width="1.4" marker-end="url(#ar)"/>
+
+          <rect x="364" y="54" width="104" height="48" rx="4"
+                fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <text x="416" y="84" font-size="16" text-anchor="middle" fill="currentColor"
+                font-weight="600">가격</text>
+
+          <text x="486" y="72" font-size="12" fill="currentColor" opacity="0.72">무엇이 움직였는지</text>
+          <text x="486" y="91" font-size="12" fill="currentColor" opacity="0.72">가를 수 없다</text>
+
+          <line x1="0" y1="158" x2="640" y2="158" stroke="currentColor"
+                stroke-width="1" opacity="0.22"/>
+
+          <!-- ── 실험 ── -->
+          <text x="0" y="186" font-size="12" font-weight="700" fill="#5b9bd5"
+                letter-spacing="1.6">실험</text>
+
+          <rect x="0" y="200" width="206" height="54" rx="4"
+                fill="none" stroke="#5b9bd5" stroke-width="1.5"/>
+          <text x="103" y="233" font-size="15" text-anchor="middle" fill="#5b9bd5"
+                font-weight="600">배경 톤만</text>
+
+          <text x="286" y="213" font-size="11.5" text-anchor="middle" fill="#5b9bd5">이것만 바꿨다</text>
+          <line x1="212" y1="227" x2="358" y2="227" stroke="#5b9bd5"
+                stroke-width="1.6" marker-end="url(#ar-a)"/>
+
+          <rect x="364" y="203" width="104" height="48" rx="4"
+                fill="none" stroke="#5b9bd5" stroke-width="1.5"/>
+          <text x="416" y="233" font-size="16" text-anchor="middle" fill="#5b9bd5"
+                font-weight="600">가격</text>
+
+          <text x="486" y="221" font-size="12" fill="#5b9bd5">차이가 있다면</text>
+          <text x="486" y="240" font-size="12" fill="#5b9bd5">배경이 만든 것</text>
+        </svg>
+        <figcaption>
+          관측에서는 브랜드가 소재·봉제·유통과 묶인 채 가격에 닿는다. 실험은 하나만 떼어낸다.
+        </figcaption>
+      </figure>
+      <div>
+        <span class="tag obs">관측</span>
+        <h3>그런데 브랜드는<br>혼자 오지 않는다</h3>
+        <p class="muted">
+          비싼 브랜드의 옷은 <strong>소재도, 봉제도, 유통도</strong> 같이 다릅니다.
+        </p>
+        <p class="muted">
+          데이터에서는 이것들이 한 덩어리로 움직여서,
+          브랜드 이름만의 몫을 떼어낼 수 없습니다.
+        </p>
+        <p class="muted">
+          그래서 <strong>“브랜드 때문에 비싸다”</strong>고 말할 수 없습니다.
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="source">
+    <span>교란변수(confounder) — 관측 데이터의 구조적 한계</span>
+    <span class="n">02_market.ipynb · 03_model.ipynb</span>
+  </div>
+  <span class="timing">26초</span>
+</section>
+
+<!-- ══ 5. 실험 — 설계 ═══════════════════════════════════════════ -->
+<section class="slide">
+  <nav class="nav">
+    <span class="pill">이 옷, 얼마일까요?</span>
+    <ol>
+      <li>시장 데이터</li><li>예측 모델</li><li>교란</li>
+      <li class="on">실험</li><li>결과</li>
+    </ol>
+    <span class="right">05 / 07</span>
+  </nav>
+  <div class="body">
+    <div class="split">
+      <div>
+        <span class="tag exp">실험</span>
+        <h2>그래서 한 가지만<br>바꿔봤다</h2>
+        <p class="lead muted">
+          같은 옷 사진에서 <strong>배경 톤만</strong> 바꿨습니다.<br>
+          옷 픽셀은 두 장이 <strong>1픽셀도 같습니다.</strong>
+        </p>
+        <p class="figure-number accent" style="margin-top:20px">22<span class="unit">명</span></p>
+        <p class="figure-caption">무작위 배정 · A 11명 / B 11명</p>
+        <p class="muted" style="margin-top:14px">
+          무작위로 나눴기 때문에, 묻지 않은 나이·취향까지 양쪽에 고르게 섞였다고 볼 수 있습니다.
+        </p>
+      </div>
+      <div class="stimulus">
+        <figure>
+          <img src="images/image_A.png" alt="자극 이미지 A — 밝은 배경">
+          <figcaption><strong>A</strong> · 밝은 배경</figcaption>
+        </figure>
+        <figure>
+          <img src="images/image_B.png" alt="자극 이미지 B — 회색 배경">
+          <figcaption><strong>B</strong> · 회색 배경</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+  <div class="source">
+    <span>[M-01] [M-02] Pexels 6044143 · Skylar Kang · 옷 픽셀 동일성은 make_stimuli.py 가 매번 검증</span>
+    <span class="n">04_experiment.ipynb · balance 셀</span>
+  </div>
+  <span class="timing">28초</span>
+</section>
+
+<!-- ══ 6. 실험 — 결과 ═══════════════════════════════════════════ -->
+<section class="slide">
+  <nav class="nav">
+    <span class="pill">이 옷, 얼마일까요?</span>
+    <ol>
+      <li>시장 데이터</li><li>예측 모델</li><li>교란</li>
+      <li>실험</li><li class="on">결과</li>
+    </ol>
+    <span class="right">06 / 07</span>
+  </nav>
+  <div class="body">
+    <div class="split wide-right">
+      <div>
+        <span class="tag exp">실험</span>
+        <h2>차이는<br>확정되지 않았다</h2>
+        <p class="figure-number">+9,332<span class="unit">원</span></p>
+        <p class="figure-caption">평균 차이 · 95% 신뢰구간 −15,750 ~ +37,028원</p>
+        <p class="muted" style="margin-top:16px">
+          구간이 <strong>0을 지납니다.</strong> “차이가 없다”도 이 데이터와 모순되지 않습니다.
+        </p>
+        <p class="muted">
+          이건 <strong>“배경은 영향이 없다”가 아니라 “22명으로는 판단할 수 없다”</strong>는 뜻입니다.
+        </p>
+      </div>
+      <div class="chart-card">
+        <img src="figures/f_experiment_ci.png" alt="평균 차이 +9,332원, 95% 신뢰구간 −15,750원부터 +37,028원까지로 0을 지난다">
+      </div>
+    </div>
+  </div>
+  <div class="source">
+    <span>순열검정 2만회 p=0.537 · Welch t p=0.525 · Mann-Whitney p=0.767 · Hedges' g=+0.27</span>
+    <span class="n">04_experiment.ipynb · test 셀</span>
+  </div>
+  <span class="timing">30초</span>
+</section>
+
+<!-- ══ 7. 마무리 ════════════════════════════════════════════════ -->
+<section class="slide closing">
+  <div class="closing-inner">
+    <nav class="nav">
+      <span class="pill">이 옷, 얼마일까요?</span>
+      <span class="right">07 / 07</span>
+    </nav>
+    <div style="flex:1"></div>
+    <h1>데이터는 상관을,<br>실험은 인과를<br>보여준다</h1>
+    <p class="lead muted" style="margin-top:20px">
+      관측에서는 <strong>18배</strong>라는 큰 차이가 보였습니다.<br>
+      변수 하나만 통제해 실험하니, 차이를 <strong>확정조차 못 했습니다.</strong>
+    </p>
+    <p class="refs">
+      [D-01] Kaggle · SSENSE Fashion Dataset (CC0) · 확인 2026-11-27<br>
+      [D-02] Hugging Face · DBQ/Net.a.Porter.Product.prices.South.Korea · 확인 2026-11-27<br>
+      [D-03] 직접 수집 · 가격 맞히기 실험 22명 · 2026-12-04~12 · 개인정보 미수집<br>
+      [M-01][M-02] Pexels 6044143 · Skylar Kang · Pexels License · 확인 2026-12-04<br>
+      분석 노트북: 01_eda · 02_market · 03_model · 04_experiment
+    </p>
+  </div>
+  <span class="timing">20초</span>
+</section>
+
+</main>
+</body>
+</html>
