@@ -362,6 +362,23 @@ h3 {
   align-items: center;
 }
 
+/* 표지의 숫자 박스는 내용 너비만큼만 — 한 줄 띠처럼 보이지 않게 */
+.slide[data-sec="0"] .hero-stat { align-self: flex-start; }
+
+/* 표지 아래 메타 — 관측·실험 라벨과 출처 ID */
+.cover-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.cover-meta .src {
+  font-size: clamp(10px, 0.95vw, 12px);
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
 /* 표지 서명 — 학과 · 학번 · 이름 */
 .byline {
   display: flex;
