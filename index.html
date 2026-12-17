@@ -3,306 +3,1292 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>이 옷, 얼마일까요? — 데이터리터러시 기말발표</title>
-<link rel="stylesheet" href="styles.css?v=1">
+<title>이 옷, 얼마일까요? — 데이터와 실험으로 짓는 패션 브랜드 가격</title>
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
-<main class="deck">
 
-<!-- ══ 1. 표지 ══════════════════════════════════════════════════ -->
-<section class="slide cover">
-  <img class="cover-bg" src="images/image_A.png" alt="">
-  <div class="cover-inner">
-    <nav class="nav">
-      <span class="pill">데이터리터러시 기말발표</span>
-      <span class="right">2026</span>
-    </nav>
-    <div style="flex:1"></div>
-    <h1>이 옷,<br>얼마일까요?</h1>
-    <p class="cover-meta">
-      데이터는 상관을, 실험은 인과를 보여준다<br>
-      자극 이미지 [M-01] · Pexels 6044143 · Skylar Kang
-    </p>
-  </div>
-  <span class="timing">20초</span>
-</section>
+<div class="stage">
+<main class="deck" id="deck">
 
-<!-- ══ 2. 관측 — 18배 ═══════════════════════════════════════════ -->
-<section class="slide">
+<!-- ═══ 1. 주제 (표지) ══════════════════════════════════════════════════ -->
+<section class="slide dark on" data-t="주제 · 이 옷, 얼마일까요?" data-sec="0">
   <nav class="nav">
     <span class="pill">이 옷, 얼마일까요?</span>
     <ol>
-      <li class="on">시장 데이터</li><li>예측 모델</li><li>교란</li>
-      <li>실험</li><li>결과</li>
+      <li class="on" data-go="0">주제</li>
+      <li data-go="1">궁금한 점</li>
+      <li data-go="2">해결 · 관측</li>
+      <li data-go="5">해결 · 실험</li>
+      <li data-go="7">브랜드 가격 책정</li>
+      <li data-go="11">결론</li>
     </ol>
-    <span class="right">02 / 07</span>
+    <div class="nav-right"><span>데이터리터러시 기말발표</span><span>·</span><span>2026</span></div>
   </nav>
   <div class="body">
-    <div class="split wide-right">
-      <div>
-        <span class="tag obs">관측</span>
-        <h2>같은 티셔츠인데<br>브랜드별 중앙값이<br>18배 갈린다</h2>
-        <p class="lead muted">
-          명품 편집숍 두 곳의 상품 <strong>67,706개</strong>.<br>
-          티셔츠만 추려 브랜드별 가격 중앙값을 비교했습니다.
+    <div class="cols narrow">
+      <div class="stack">
+        <p class="kicker">패션 가격표 57,905장과 2차례 통제 실험으로 짓는 가격 설계</p>
+        <h1>이 옷,<br>얼마일까요?</h1>
+        <p class="lede">
+          런웨이의 <strong>21,900 USD</strong> 코트부터 <strong>40 USD</strong> 양말까지.<br>
+          시장은 가격표를 어떤 구조로 세워두고, 시각 단서는 사람의 가격 인식을 어떻게 움직일까요?
+          시장 관측과 설문 실험에서 찾은 규칙으로 <strong>가상 브랜드의 가격표</strong>를 직접 설계합니다.
         </p>
-        <p class="muted">상품이 10개 미만인 브랜드는 중앙값이 흔들려 제외했습니다.</p>
+        <div class="hero-badge-row">
+          <div class="hero-stat">
+            <span class="num" data-count="21900" data-fmt="comma">21,900</span>
+            <span class="lbl">USD · 관측 데이터 최고가<br><span style="color:var(--ink-muted)">CELINE HOMME 코트 · 정가 기준</span></span>
+          </div>
+          <span class="tag obs">관측 [D-07]</span>
+          <span class="tag exp">실험 [D-03][D-08]</span>
+        </div>
       </div>
-      <div class="chart-card">
-        <img src="figures/f_rq1_tshirt.png" alt="티셔츠 브랜드별 가격 중앙값 — 최고 Burberry 702 EUR, 최저 Praying 39 EUR, 18.12배 차이">
+      <div class="photo sq">
+        <img src="images/01_hook.jpg" alt="빈 런웨이에 오간자 케이프가 펼쳐진 꾸뛰르 드레스 [M-03]">
+        <span class="photo-caption">자극·무드 연출 [M-03] · 무지 아방가르드 꾸뛰르</span>
       </div>
     </div>
   </div>
-  <div class="source">
-    <span>[D-01] Kaggle SSENSE · [D-02] Hugging Face DBQ Net-a-Porter (2023-11-17)</span>
-    <span class="n">02_market.ipynb · rq1 셀</span>
-  </div>
-  <span class="timing">28초</span>
 </section>
 
-<!-- ══ 3. 관측 — 모델 ═══════════════════════════════════════════ -->
-<section class="slide">
+<!-- ═══ 2. 궁금한 점 ══════════════════════════════════════════════════ -->
+<section class="slide" data-t="궁금한 점 · 4가지 질문" data-sec="1">
   <nav class="nav">
     <span class="pill">이 옷, 얼마일까요?</span>
     <ol>
-      <li>시장 데이터</li><li class="on">예측 모델</li><li>교란</li>
-      <li>실험</li><li>결과</li>
+      <li data-go="0">주제</li>
+      <li class="on" data-go="1">궁금한 점</li>
+      <li data-go="2">해결 · 관측</li>
+      <li data-go="5">해결 · 실험</li>
+      <li data-go="7">브랜드 가격 책정</li>
+      <li data-go="11">결론</li>
     </ol>
-    <span class="right">03 / 07</span>
+    <div class="nav-right"><span>02 / 12</span></div>
   </nav>
   <div class="body">
-    <div class="split wide-right">
-      <div>
-        <span class="tag obs">관측</span>
-        <h2>모델도 브랜드 칸을<br>가장 많이 본다</h2>
-        <p class="figure-number">0.74<span class="unit">→ 0.30</span></p>
-        <p class="figure-caption">브랜드를 빼면 test R²가 이만큼 떨어집니다</p>
-        <p class="muted" style="margin-top:16px">
-          R²는 <strong>그냥 평균으로 찍는 것보다 얼마나 나은가</strong>를 0~1로 나타낸 점수입니다.
-          브랜드를 빼니 절반 이하가 됐습니다.
+    <div class="cols narrow">
+      <div class="stack">
+        <p class="kicker">CURIOSITY · 빈 가격표 앞에서 던진 질문</p>
+        <h2>같은 옷인데 왜 가격표는<br>수십 배 갈릴까?</h2>
+        <p class="lede">
+          팔림새를 보려면 판매 기록이 필요하지만 공개 데이터엔 없습니다.
+          대신 <strong>실제 매장에 진열된 가격표</strong>와 <strong>사람들에게 직접 물은 실험</strong>으로
+          가격이 서는 구조와 단서의 작동 방식을 추적했습니다.
         </p>
       </div>
-      <div class="chart-card">
-        <img src="figures/f_model.png" alt="모델 비교 — 기준선 0.239, 브랜드 제외 0.303, 전체 0.743, 소재 제외 0.743">
+      <div class="photo cap">
+        <img src="images/02_tag.jpg" alt="글자가 하나도 없는 빈 종이 가격표 [M-06]">
+        <span class="photo-caption">빈 가격표 [M-06]</span>
+      </div>
+    </div>
+    <div class="qs">
+      <div class="q">
+        <i>Q1 · 시장 격차</i>
+        <b>같은 품목인데 브랜드별 가격은 얼마나 벌어지고, 브랜드 칸이 가격을 얼마나 설명할까?</b>
+        <span>→ 3번 슬라이드 · 시장 관측 &amp; 모델</span>
+      </div>
+      <div class="q">
+        <i>Q2 · 가격 사다리</i>
+        <b>아무도 안 살 것 같은 초고가 옷과 주력 물량, 할인은 어느 칸에 어떻게 놓일까?</b>
+        <span>→ 4~5번 슬라이드 · 3단계 사다리</span>
+      </div>
+      <div class="q">
+        <i>Q3 · 설문 실험</i>
+        <b>배경 톤이나 옆의 고가 코트 같은 ‘시각 단서’만 바꾸면 추정가가 실제로 달라질까?</b>
+        <span>→ 6~7번 슬라이드 · 1·2차 통제 실험</span>
+      </div>
+      <div class="q">
+        <i>Q4 · 브랜드 가격 책정</i>
+        <b>데이터와 실험에서 알아낸 규칙으로 새 가상 브랜드를 세운다면 가격표를 어떻게 짤까?</b>
+        <span>→ 8~11번 슬라이드 · ATELIER NOON</span>
+      </div>
+    </div>
+    <hr class="rule">
+    <p class="punch">관측으로 <em>시장의 배치 규칙</em>을 읽고, 실험으로 <em>단서의 효과</em>를 확인해 가격을 짓는다</p>
+  </div>
+</section>
+
+<!-- ═══ 3. 해결 방법 ① 시장 데이터 & 모델 ══════════════════════════════ -->
+<section class="slide" data-t="해결 ① 시장 격차와 예측 모델" data-sec="2">
+  <nav class="nav">
+    <span class="pill">이 옷, 얼마일까요?</span>
+    <ol>
+      <li data-go="0">주제</li>
+      <li data-go="1">궁금한 점</li>
+      <li class="on" data-go="2">해결 · 관측</li>
+      <li data-go="5">해결 · 실험</li>
+      <li data-go="7">브랜드 가격 책정</li>
+      <li data-go="11">결론</li>
+    </ol>
+    <div class="nav-right"><span class="tag obs">관측</span><span>03 / 12</span></div>
+  </nav>
+  <div class="body">
+    <div class="stack" style="gap:4px">
+      <span class="qtag">Q1 해결 · SSENSE &amp; Net-a-Porter 67,706개 상품 분석 [D-01][D-02]</span>
+      <h2>같은 카테고리인데 최대 19배 차이 — 모델도 ‘브랜드’를 가장 많이 본다</h2>
+    </div>
+    <div class="cols wide-right">
+      <div class="chart-box">
+        <div class="chart-head">
+          <div>
+            <div class="chart-title" id="rq1-title">티셔츠 브랜드별 가격 중앙값 — 18.12배 차이</div>
+            <div class="chart-sub" id="rq1-sub">상품 10개 이상 51개 브랜드 · 859개 상품 (상위 4 · 하위 4)</div>
+          </div>
+          <div class="tabs" id="rq1-tabs">
+            <button type="button" class="tab-btn active" data-cat="tshirt">티셔츠 18.12배</button>
+            <button type="button" class="tab-btn" data-cat="hoodie">후디 19.29배</button>
+            <button type="button" class="tab-btn" data-cat="sneaker">스니커즈 12.78배</button>
+          </div>
+        </div>
+        <svg id="rq1-svg" viewBox="0 0 480 232" role="img" aria-label="카테고리별 브랜드 가격 중앙값 차이"></svg>
+      </div>
+      <div class="stack">
+        <div class="chart-box">
+          <div class="chart-head">
+            <div class="chart-title">랜덤포레스트 300그루 가격 예측 성능 (test R²)</div>
+            <div class="chart-sub">03_model.ipynb · 로그 가격 기준</div>
+          </div>
+          <svg viewBox="0 0 460 132" role="img" aria-label="전체 모델 R2 0.743, 소재 제외 0.743, 브랜드 제외 0.303, 기준선 0.239">
+            <text class="ax-b" x="0" y="20">전체 (브랜드+카테고리+소재)</text>
+            <rect class="bar-x d1" x="172" y="8" width="225" height="16" rx="3" fill="#2997ff"/>
+            <text class="vs" x="404" y="20">0.743</text>
+
+            <text class="ax-b" x="0" y="52">소재 키워드 제외</text>
+            <rect class="bar-x d2" x="172" y="40" width="225" height="16" rx="3" fill="#5b9bd5"/>
+            <text class="vl" x="404" y="52">0.743</text>
+
+            <text class="ax-b" x="0" y="84">브랜드 제외 (카테고리+소재)</text>
+            <rect class="bar-x d3" x="172" y="72" width="92" height="16" rx="3" fill="#636366"/>
+            <text class="vw" x="272" y="84">0.303 (-0.440)</text>
+
+            <text class="ax-b" x="0" y="116">기준선 (카테고리 평균만)</text>
+            <rect class="bar-x d4" x="172" y="104" width="72" height="16" rx="3" fill="#3a3a3c"/>
+            <text class="ax-b" x="252" y="116">0.239</text>
+          </svg>
+        </div>
+        <div class="stats">
+          <div class="stat"><b class="acc">ρ = +0.82</b><span>로그 브랜드평균가와<br>가격의 스피어만 상관</span></div>
+          <div class="stat"><b>0.743 → 0.303</b><span>브랜드 제외 시<br>예측 R² 절반 이하</span></div>
+        </div>
+        <p class="note">
+          <strong>교란의 문제:</strong> 가격과 브랜드가 함께 높지만, 관측 데이터에서는 브랜드가 <strong>소재·봉제·유통</strong>과
+          한 덩어리로 움직여 브랜드 이름이나 시각 단서만의 순수한 몫을 분리할 수 없습니다.
+        </p>
       </div>
     </div>
   </div>
-  <div class="source">
-    <span>랜덤포레스트 300그루 · train/test 8:2 · random_state=42 · 로그 가격 기준 R²</span>
-    <span class="n">03_model.ipynb · compare 셀</span>
-  </div>
-  <span class="timing">28초</span>
 </section>
 
-<!-- ══ 4. 관측 — 교란 (다이어그램) ══════════════════════════════ -->
-<section class="slide">
+<!-- ═══ 4. 해결 방법 ② 가격 사다리 3단계 ══════════════════════════════ -->
+<section class="slide" data-t="해결 ② 57,905개 가격표의 3단계 사다리" data-sec="2">
   <nav class="nav">
     <span class="pill">이 옷, 얼마일까요?</span>
     <ol>
-      <li>시장 데이터</li><li>예측 모델</li><li class="on">교란</li>
-      <li>실험</li><li>결과</li>
+      <li data-go="0">주제</li>
+      <li data-go="1">궁금한 점</li>
+      <li class="on" data-go="2">해결 · 관측</li>
+      <li data-go="5">해결 · 실험</li>
+      <li data-go="7">브랜드 가격 책정</li>
+      <li data-go="11">결론</li>
     </ol>
-    <span class="right">04 / 07</span>
+    <div class="nav-right"><span class="tag obs">관측</span><span>04 / 12</span></div>
   </nav>
   <div class="body">
-    <div class="split wide-left">
-      <figure class="diagram">
-        <svg viewBox="0 0 640 286" role="img"
-             aria-label="관측에서는 브랜드가 소재·봉제·유통과 한 덩어리로 묶여 가격에 닿기 때문에 무엇이 움직였는지 가를 수 없다. 실험에서는 배경 톤 하나만 떼어 가격으로 간다.">
-          <defs>
-            <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5"
-                    markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
-            </marker>
-            <marker id="ar-a" viewBox="0 0 10 10" refX="9" refY="5"
-                    markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M0,0 L10,5 L0,10 z" fill="#5b9bd5"/>
-            </marker>
-          </defs>
+    <div class="stack" style="gap:4px">
+      <span class="qtag">Q2 해결 · 여성관(NAP)·남성관(MRP) 미국 동시 수집 57,905개 · 448개 브랜드 [D-07]</span>
+      <h2>가격표는 입문 · 주력 · 상징, 세 칸의 계단으로 놓여 있다</h2>
+    </div>
+    <div class="cols wide-right tie">
+      <div class="stack">
+        <div class="stats">
+          <div class="stat"><b>57,905</b><span>분석 상품 수<br>(원본 84,661 중 68.4%)</span></div>
+          <div class="stat"><b>448</b><span>브랜드 수<br>(30개 이상 보유)</span></div>
+          <div class="stat"><b class="acc">3.09배</b><span>입문→상징 사다리<br>(브랜드 중앙 3.61배)</span></div>
+        </div>
+        <div class="photo fill">
+          <img src="images/03_rail.jpg" alt="창고형 공간 행거에 빽빽하게 걸린 겉옷들 [M-07]">
+          <span class="photo-caption">2023-11-17 단일 스냅샷 · 미국 USD 정가 기준 [M-07]</span>
+        </div>
+      </div>
+      <div class="chart-box">
+        <div class="chart-head">
+          <div class="chart-title">3단계 가격 사다리 — 단계별 정가 중앙값 (USD)</div>
+          <div class="chart-sub">06_ladder.ipynb · 01_tier_mapping.csv</div>
+        </div>
+        <svg viewBox="0 0 540 250" role="img" aria-label="입문 340, 주력 595, 상징 1050 USD의 3단계 계단 그래프">
+          <line x1="48" y1="212" x2="516" y2="212" stroke="#3a3a3c"/>
+          <line x1="48" y1="126" x2="516" y2="126" stroke="#2d2d31" stroke-dasharray="3 3"/>
+          <line x1="48" y1="40"  x2="516" y2="40"  stroke="#2d2d31" stroke-dasharray="3 3"/>
+          <g class="ax">
+            <text x="40" y="216" text-anchor="end">0</text>
+            <text x="40" y="130" text-anchor="end">600</text>
+            <text x="40" y="44"  text-anchor="end">1,200</text>
+          </g>
 
-          <!-- ── 관측 ── -->
-          <text x="0" y="12" font-size="12" font-weight="700" fill="currentColor"
-                letter-spacing="1.6">관측</text>
+          <!-- 입문 340 -> h=49 -->
+          <rect class="bar-y d1" x="72" y="163" width="118" height="49" rx="4" fill="#48484a"/>
+          <text class="vl" x="131" y="153" text-anchor="middle">340 USD</text>
+          <text class="ax-b" x="131" y="230" text-anchor="middle">입문 · 양말·티셔츠·소품</text>
+          <text class="ax" x="131" y="245" text-anchor="middle">8,620개 (14.9%)</text>
 
-          <rect x="0" y="26" width="206" height="104" rx="4"
-                fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3"/>
-          <text x="103" y="48" font-size="11.5" text-anchor="middle" fill="currentColor"
-                opacity="0.7">한 덩어리로 움직인다</text>
-          <text x="103" y="73" font-size="15" text-anchor="middle" fill="currentColor"
-                font-weight="600">브랜드</text>
-          <text x="103" y="95" font-size="13" text-anchor="middle" fill="currentColor"
-                opacity="0.78">소재 · 봉제</text>
-          <text x="103" y="115" font-size="13" text-anchor="middle" fill="currentColor"
-                opacity="0.78">유통 · 매장</text>
+          <!-- 주력 595 -> h=85 -->
+          <rect class="bar-y d2" x="220" y="127" width="118" height="85" rx="4" fill="#6e6e73"/>
+          <text class="vl" x="279" y="117" text-anchor="middle">595 USD</text>
+          <text class="ax-b" x="279" y="230" text-anchor="middle">주력 · 니트·셔츠·팬츠</text>
+          <text class="ax" x="279" y="245" text-anchor="middle">31,977개 (55.2%)</text>
 
-          <text x="286" y="64" font-size="11.5" text-anchor="middle" fill="currentColor"
-                opacity="0.75">함께 움직인다</text>
-          <line x1="212" y1="78" x2="358" y2="78" stroke="currentColor"
-                stroke-width="1.4" marker-end="url(#ar)"/>
+          <!-- 상징 1050 -> h=151 -->
+          <rect class="bar-y d3" x="368" y="61" width="118" height="151" rx="4" fill="#2997ff"/>
+          <text class="vs" x="427" y="50" text-anchor="middle" style="font-size:15px">1,050 USD</text>
+          <text class="ax-b" x="427" y="230" text-anchor="middle">상징 · 코트·재킷·가방·슈즈</text>
+          <text class="ax" x="427" y="245" text-anchor="middle">17,308개 (29.9%)</text>
 
-          <rect x="364" y="54" width="104" height="48" rx="4"
-                fill="none" stroke="currentColor" stroke-width="1.4"/>
-          <text x="416" y="84" font-size="16" text-anchor="middle" fill="currentColor"
-                font-weight="600">가격</text>
-
-          <text x="486" y="72" font-size="12" fill="currentColor" opacity="0.72">무엇이 움직였는지</text>
-          <text x="486" y="91" font-size="12" fill="currentColor" opacity="0.72">가를 수 없다</text>
-
-          <line x1="0" y1="158" x2="640" y2="158" stroke="currentColor"
-                stroke-width="1" opacity="0.22"/>
-
-          <!-- ── 실험 ── -->
-          <text x="0" y="186" font-size="12" font-weight="700" fill="#5b9bd5"
-                letter-spacing="1.6">실험</text>
-
-          <rect x="0" y="200" width="206" height="54" rx="4"
-                fill="none" stroke="#5b9bd5" stroke-width="1.5"/>
-          <text x="103" y="233" font-size="15" text-anchor="middle" fill="#5b9bd5"
-                font-weight="600">배경 톤만</text>
-
-          <text x="286" y="213" font-size="11.5" text-anchor="middle" fill="#5b9bd5">이것만 바꿨다</text>
-          <line x1="212" y1="227" x2="358" y2="227" stroke="#5b9bd5"
-                stroke-width="1.6" marker-end="url(#ar-a)"/>
-
-          <rect x="364" y="203" width="104" height="48" rx="4"
-                fill="none" stroke="#5b9bd5" stroke-width="1.5"/>
-          <text x="416" y="233" font-size="16" text-anchor="middle" fill="#5b9bd5"
-                font-weight="600">가격</text>
-
-          <text x="486" y="221" font-size="12" fill="#5b9bd5">차이가 있다면</text>
-          <text x="486" y="240" font-size="12" fill="#5b9bd5">배경이 만든 것</text>
+          <!-- 계단 점선 -->
+          <polyline class="draw-line" points="72,163 190,163 220,127 338,127 368,61 486,61"
+                    fill="none" stroke="#f5f5f7" stroke-width="1.6" stroke-dasharray="4 4" opacity="0.7"/>
+          <rect x="182" y="135" width="46" height="20" rx="10" fill="#1c1c1e" stroke="#5b9bd5"/>
+          <text class="vs" x="205" y="149" text-anchor="middle" style="font-size:10.5px">×1.75</text>
+          <rect x="330" y="83" width="46" height="20" rx="10" fill="#1c1c1e" stroke="#5b9bd5"/>
+          <text class="vs" x="353" y="97" text-anchor="middle" style="font-size:10.5px">×1.76</text>
         </svg>
-        <figcaption>
-          관측에서는 브랜드가 소재·봉제·유통과 묶인 채 가격에 닿는다. 실험은 하나만 떼어낸다.
-        </figcaption>
-      </figure>
-      <div>
-        <span class="tag obs">관측</span>
-        <h3>그런데 브랜드는<br>혼자 오지 않는다</h3>
-        <p class="muted">
-          비싼 브랜드의 옷은 <strong>소재도, 봉제도, 유통도</strong> 같이 다릅니다.
-        </p>
-        <p class="muted">
-          데이터에서는 이것들이 한 덩어리로 움직여서,
-          브랜드 이름만의 몫을 떼어낼 수 없습니다.
-        </p>
-        <p class="muted">
-          그래서 <strong>“브랜드 때문에 비싸다”</strong>고 말할 수 없습니다.
+        <p class="note">
+          한 칸 오를 때마다 정가 중앙값이 <strong>×1.75 · ×1.76</strong>으로 일정하게 뛰며 입문에서 상징까지 <strong>3.09배</strong> 벌어집니다.
         </p>
       </div>
     </div>
   </div>
-  <div class="source">
-    <span>교란변수(confounder) — 관측 데이터의 구조적 한계</span>
-    <span class="n">02_market.ipynb · 03_model.ipynb</span>
-  </div>
-  <span class="timing">26초</span>
 </section>
 
-<!-- ══ 5. 실험 — 설계 ═══════════════════════════════════════════ -->
-<section class="slide">
+<!-- ═══ 5. 해결 방법 ③ 쇼피스 · 물량 · 할인 배치 ═══════════════════════ -->
+<section class="slide" data-t="해결 ③ 쇼피스 · 물량 · 할인 배치" data-sec="2">
   <nav class="nav">
     <span class="pill">이 옷, 얼마일까요?</span>
     <ol>
-      <li>시장 데이터</li><li>예측 모델</li><li>교란</li>
-      <li class="on">실험</li><li>결과</li>
+      <li data-go="0">주제</li>
+      <li data-go="1">궁금한 점</li>
+      <li class="on" data-go="2">해결 · 관측</li>
+      <li data-go="5">해결 · 실험</li>
+      <li data-go="7">브랜드 가격 책정</li>
+      <li data-go="11">결론</li>
     </ol>
-    <span class="right">05 / 07</span>
+    <div class="nav-right"><span class="tag obs">관측</span><span>05 / 12</span></div>
   </nav>
   <div class="body">
-    <div class="split">
-      <div>
-        <span class="tag exp">실험</span>
-        <h2>그래서 한 가지만<br>바꿔봤다</h2>
-        <p class="lead muted">
-          같은 옷 사진에서 <strong>배경 톤만</strong> 바꿨습니다.<br>
-          옷 픽셀은 두 장이 <strong>1픽셀도 같습니다.</strong>
-        </p>
-        <p class="figure-number accent" style="margin-top:20px">22<span class="unit">명</span></p>
-        <p class="figure-caption">무작위 배정 · A 11명 / B 11명</p>
-        <p class="muted" style="margin-top:14px">
-          무작위로 나눴기 때문에, 묻지 않은 나이·취향까지 양쪽에 고르게 섞였다고 볼 수 있습니다.
-        </p>
+    <div class="stack" style="gap:4px">
+      <span class="qtag">Q2 해결 · 브랜드 내 배치와 할인 구조 [D-07]</span>
+      <h2>쇼피스는 꼭대기에, 물량은 가운데에 — 가장 덜 깎는 칸은 ‘입문’</h2>
+    </div>
+    <div class="cols">
+      <div class="stack">
+        <div class="chart-box">
+          <div class="chart-head">
+            <div class="chart-title">쇼피스(상위 5% · 3,527개)와 브랜드 물량 배치</div>
+            <div class="chart-sub">03a · 04_tier_share_by_brand.csv</div>
+          </div>
+          <svg viewBox="0 0 440 164" role="img" aria-label="쇼피스의 58.9%는 상징 칸, 브랜드의 75.7%는 주력 칸에 물량 집중">
+            <text class="ax-b" x="0" y="15">쇼피스 3,527개(전체의 6.09%)가 놓인 단계</text>
+            <rect x="0" y="25" width="440" height="32" rx="4" fill="#1e1e20"/>
+            <rect class="bar-x d1" x="0" y="25" width="259" height="32" rx="4" fill="#2997ff"/>
+            <rect class="bar-x d2" x="259" y="25" width="171" height="32" fill="#636366"/>
+            <rect class="bar-x d3" x="430" y="25" width="10" height="32" rx="2" fill="#3a3a3c"/>
+            <text class="vl" x="10" y="45">상징 58.9%</text>
+            <text class="vl" x="268" y="45" style="font-size:12px">주력 39.0%</text>
+            <text class="ax" x="0" y="72">입문 2.2% · 단계 내 쇼피스 비율: 입문 0.88% · 주력 4.30% · 상징 12.00%</text>
+
+            <text class="ax-b" x="0" y="104">448개 브랜드가 상품을 가장 많이 올려둔 단계</text>
+            <rect x="0" y="114" width="440" height="32" rx="4" fill="#1e1e20"/>
+            <rect class="bar-x d2" x="0" y="114" width="333" height="32" rx="4" fill="#6e6e73"/>
+            <rect class="bar-x d3" x="333" y="114" width="77" height="32" fill="#3a3a3c"/>
+            <rect class="bar-x d4" x="410" y="114" width="30" height="32" rx="2" fill="#2c2c2e"/>
+            <text class="vl" x="10" y="134">주력 339개 (75.7%)</text>
+            <text class="ax-b" x="342" y="134">상징 78</text>
+            <text class="ax" x="0" y="161">입문 최다 31개 · 브랜드별 상품 비중 중앙값: 입문 5.6% · 주력 66.2% · 상징 15.3%</text>
+          </svg>
+        </div>
+        <div class="tw"><table>
+          <tr><th>단계</th><th>상품 수</th><th>비중</th><th>쇼피스 비중</th><th>할인 비율</th></tr>
+          <tr><td>입문</td><td>8,620</td><td>14.9%</td><td>0.88%</td><td class="hi">13.2%</td></tr>
+          <tr><td>주력</td><td>31,977</td><td>55.2%</td><td>4.30%</td><td>34.3%</td></tr>
+          <tr class="lead"><td>상징</td><td>17,308</td><td>29.9%</td><td class="hi">12.00%</td><td>22.2%</td></tr>
+        </table></div>
       </div>
-      <div class="stimulus">
-        <figure>
-          <img src="images/image_A.png" alt="자극 이미지 A — 밝은 배경">
-          <figcaption><strong>A</strong> · 밝은 배경</figcaption>
-        </figure>
-        <figure>
-          <img src="images/image_B.png" alt="자극 이미지 B — 회색 배경">
-          <figcaption><strong>B</strong> · 회색 배경</figcaption>
-        </figure>
+      <div class="stack">
+        <div class="chart-box">
+          <div class="chart-head">
+            <div class="chart-title">할인 빈도 vs 할인 깊이 (05a_discount_by_tier.csv)</div>
+            <div class="chart-sub">할인 깊이 중앙값은 세 단계 모두 40.0%</div>
+          </div>
+          <svg viewBox="0 0 440 164" role="img" aria-label="할인 비율 입문 13.2%, 주력 34.3%, 상징 22.2%">
+            <text class="ax-b" x="0" y="28">입문</text>
+            <rect x="52" y="14" width="320" height="22" rx="4" fill="#222225"/>
+            <rect class="bar-x d1" x="52" y="14" width="84" height="22" rx="4" fill="#5b9bd5"/>
+            <text class="vs" x="144" y="29">13.2% (가장 낮음)</text>
+
+            <text class="ax-b" x="0" y="72">주력</text>
+            <rect x="52" y="58" width="320" height="22" rx="4" fill="#222225"/>
+            <rect class="bar-x d2" x="52" y="58" width="220" height="22" rx="4" fill="#2997ff"/>
+            <text class="vl" x="280" y="73">34.3%</text>
+
+            <text class="ax-b" x="0" y="116">상징</text>
+            <rect x="52" y="102" width="320" height="22" rx="4" fill="#222225"/>
+            <rect class="bar-x d3" x="52" y="102" width="142" height="22" rx="4" fill="#636366"/>
+            <text class="vl" x="202" y="117">22.2%</text>
+
+            <line x1="0" y1="142" x2="440" y2="142" stroke="#38383c"/>
+            <text class="ax-b" x="0" y="159">할인 시 할인 깊이 중앙값: 입문 40.0% · 주력 40.0% · 상징 40.0%</text>
+          </svg>
+        </div>
+        <p class="punch">상징이 할인을 덜 하지 않는다 —<br>가장 덜 깎는 칸은 <em>입문(13.2%)</em>이다</p>
+        <p class="note">
+          단, 브랜드 편차가 큽니다. 예컨대 GUCCI 1,298개는 전부 할인 0.0%로 나타납니다 (06_case_comparison.csv).
+        </p>
       </div>
     </div>
   </div>
-  <div class="source">
-    <span>[M-01] [M-02] Pexels 6044143 · Skylar Kang · 옷 픽셀 동일성은 make_stimuli.py 가 매번 검증</span>
-    <span class="n">04_experiment.ipynb · balance 셀</span>
-  </div>
-  <span class="timing">28초</span>
 </section>
 
-<!-- ══ 6. 실험 — 결과 ═══════════════════════════════════════════ -->
-<section class="slide">
+<!-- ═══ 6. 해결 방법 ④ 통제 설문 실험 설계 ══════════════════════════════ -->
+<section class="slide" data-t="해결 ④ 한 변수만 바꾼 2차례 설문 실험" data-sec="3">
   <nav class="nav">
     <span class="pill">이 옷, 얼마일까요?</span>
     <ol>
-      <li>시장 데이터</li><li>예측 모델</li><li>교란</li>
-      <li>실험</li><li class="on">결과</li>
+      <li data-go="0">주제</li>
+      <li data-go="1">궁금한 점</li>
+      <li data-go="2">해결 · 관측</li>
+      <li class="on" data-go="5">해결 · 실험</li>
+      <li data-go="7">브랜드 가격 책정</li>
+      <li data-go="11">결론</li>
     </ol>
-    <span class="right">06 / 07</span>
+    <div class="nav-right"><span class="tag exp">실험</span><span>06 / 12</span></div>
   </nav>
   <div class="body">
-    <div class="split wide-right">
-      <div>
-        <span class="tag exp">실험</span>
-        <h2>차이는<br>확정되지 않았다</h2>
-        <p class="figure-number">+9,332<span class="unit">원</span></p>
-        <p class="figure-caption">평균 차이 · 95% 신뢰구간 −15,750 ~ +37,028원</p>
-        <p class="muted" style="margin-top:16px">
-          구간이 <strong>0을 지납니다.</strong> “차이가 없다”도 이 데이터와 모순되지 않습니다.
-        </p>
-        <p class="muted">
-          이건 <strong>“배경은 영향이 없다”가 아니라 “22명으로는 판단할 수 없다”</strong>는 뜻입니다.
-        </p>
+    <div class="stack" style="gap:4px">
+      <span class="qtag">Q3 해결 · 한 원본에서 파생한 A/B 자극 · 옷 픽셀 차이 0 [D-03][D-08]</span>
+      <h2>시각 단서 하나만 떼어 36명에게 무작위로 물었다</h2>
+    </div>
+    <div class="cols">
+      <!-- 1차 실험 -->
+      <div class="ab-card">
+        <div class="chart-head">
+          <div>
+            <div class="chart-title">1차 실험 · 배경 톤 (n=22 · A 11명 / B 11명)</div>
+            <div class="chart-sub">무채색 페이지 · 자유 입력 + 구매의향 [M-01][M-02]</div>
+          </div>
+          <span class="tag exp">배정 50:50</span>
+        </div>
+        <div class="ab-compare-wrap" id="cmp1">
+          <img src="images/image_B.png" alt="자극 B — 회색 배경 검정 가죽 재킷">
+          <div class="ab-compare-top" id="cmp1-top">
+            <img src="images/image_A.png" alt="자극 A — 밝은 배경 검정 가죽 재킷" style="width:200%;max-width:none">
+          </div>
+          <div class="ab-compare-handle" id="cmp1-handle">↔</div>
+          <span class="photo-caption" style="left:8px;bottom:8px">A 밝은 배경</span>
+          <span class="photo-caption" style="left:auto;right:8px;bottom:8px">B 회색 배경</span>
+        </div>
+        <input class="ab-range" type="range" min="10" max="90" value="50" data-target="cmp1" aria-label="1차 실험 A/B 이미지 비교 슬라이더">
+        <p class="small">바꾼 변수: <strong>배경 RGB만 변경</strong> (246,246,244 → 142,142,140) · 재킷 344,820px 동일</p>
       </div>
-      <div class="chart-card">
-        <img src="figures/f_experiment_ci.png" alt="평균 차이 +9,332원, 95% 신뢰구간 −15,750원부터 +37,028원까지로 0을 지난다">
+
+      <!-- 2차 실험 -->
+      <div class="ab-card">
+        <div class="chart-head">
+          <div>
+            <div class="chart-title">2차 실험 · 쇼피스 앵커 (n=14 · A 8명 / B 6명)</div>
+            <div class="chart-sub">8구간 객관식 · 11_showpiece.jpg 한 원본 파생 [D-08]</div>
+          </div>
+          <span class="tag exp">배정 50:50</span>
+        </div>
+        <div class="ab-compare-wrap" id="cmp2">
+          <img src="images/12_stim_A.jpg" alt="자극 A — 레더 블루종 단독">
+          <div class="ab-compare-top" id="cmp2-top">
+            <img src="images/12_stim_B.jpg" alt="자극 B — 왼쪽에 울 코트가 걸린 레더 블루종" style="width:200%;max-width:none">
+          </div>
+          <div class="ab-compare-handle" id="cmp2-handle">↔</div>
+          <span class="photo-caption" style="left:8px;bottom:8px">B 코트 옆에</span>
+          <span class="photo-caption" style="left:auto;right:8px;bottom:8px">A 재킷 단독</span>
+        </div>
+        <input class="ab-range" type="range" min="10" max="90" value="50" data-target="cmp2" aria-label="2차 실험 A/B 이미지 비교 슬라이더">
+        <p class="small">바꾼 변수: <strong>왼쪽 2,300 USD 코트 유무만</strong> · 재킷 픽셀 차 0 (<code>make_stimuli.py</code> 검증)</p>
+      </div>
+    </div>
+    <p class="note">
+      슬라이더를 좌우로 움직여 확인하세요 — 두 실험 모두 <strong>옷 자체의 픽셀은 1픽셀도 바꾸지 않고</strong> 주변 맥락(배경 톤·이웃 상품)만 통제했습니다.
+    </p>
+  </div>
+</section>
+
+<!-- ═══ 7. 설문 실험으로 알아낸 내용 ══════════════════════════════════════ -->
+<section class="slide" data-t="설문 실험으로 알아낸 내용" data-sec="3">
+  <nav class="nav">
+    <span class="pill">이 옷, 얼마일까요?</span>
+    <ol>
+      <li data-go="0">주제</li>
+      <li data-go="1">궁금한 점</li>
+      <li data-go="2">해결 · 관측</li>
+      <li class="on" data-go="5">해결 · 실험</li>
+      <li data-go="7">브랜드 가격 책정</li>
+      <li data-go="11">결론</li>
+    </ol>
+    <div class="nav-right"><span class="tag exp">실험</span><span>07 / 12</span></div>
+  </nav>
+  <div class="body">
+    <div class="stack" style="gap:4px">
+      <span class="qtag">Q3 알아낸 내용 · 1·2차 통합 36명 응답 분석 (04_experiment · 08_anchor)</span>
+      <h2>단서를 더하자, 중심은 소폭 오르고 추정가의 ‘퍼짐’이 커졌다</h2>
+    </div>
+    <div class="cols">
+      <!-- 1차 응답 분포 SVG -->
+      <div class="chart-box">
+        <div class="chart-head">
+          <div>
+            <div class="chart-title">1차 · 배경 톤 (22명) 응답 분포와 범위 변화</div>
+            <div class="chart-sub">A: 38,250~90,000원 (2.4배) vs B: 14,000~159,000원 (11.4배)</div>
+          </div>
+          <span class="tag exp">분산비 7.34배</span>
+        </div>
+        <svg id="exp1-svg" viewBox="0 0 460 156" role="img" aria-label="1차 실험 A군과 B군의 추정가 분포 비교"></svg>
+        <div class="stats">
+          <div class="stat"><b>58,000 → 59,000원</b><span>중앙값 (+1,000원)<br>평균 +9,332원</span></div>
+          <div class="stat"><b class="acc">2.4 → 11.4배</b><span>최고/최저 범위<br>분산비 7.34배</span></div>
+          <div class="stat"><b class="acc">9.1% → 36.4%</b><span>구매 의향 비율<br>(밝은 배경 → 회색)</span></div>
+        </div>
+      </div>
+
+      <!-- 2차 & 통합 시사점 -->
+      <div class="stack">
+        <div class="chart-box">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title">2차 · 쇼피스 앵커 (14명) 구간 분포와 두 실험 요약</div>
+              <div class="chart-sub">구간 2(5~10만) ~ 5(20~30만) · 분산비 2.68배</div>
+            </div>
+            <span class="tag exp">통합 r = +0.137</span>
+          </div>
+          <svg id="exp2-svg" viewBox="0 0 460 120" role="img" aria-label="2차 실험 A군과 B군의 구간별 인원 분포"></svg>
+        </div>
+
+        <div class="tw"><table>
+          <tr><th>설문 실험</th><th>바꾼 단서</th><th>중심 변화 (A→B)</th><th>퍼짐(분산비)</th></tr>
+          <tr class="lead"><td>1차 (n=22)</td><td>회색 배경</td><td>58,000 → 59,000원</td><td class="hi">2.4 → 11.4배 (7.34)</td></tr>
+          <tr class="lead"><td>2차 (n=14)</td><td>옆의 울 코트</td><td>3.0 → 3.5구간 (+0.5)</td><td class="hi">2.0 → 2.5배 (2.68)</td></tr>
+        </table></div>
+
+        <p class="note">
+          <strong>알아낸 내용:</strong> 두 실험 모두 단서를 더한 B군의 중심값이 양(+)으로 이동했고,
+          무엇보다 <strong>추정가의 퍼짐(분산)이 두 번 연속 크게 벌어졌습니다.</strong> 시각 단서는 가격을 일률적으로 끌어올리기보다 가격 해석의 스펙트럼을 넓힙니다.
+        </p>
+        <div class="limit-inline">
+          <b>간단한 한계</b>
+          <span>표본 규모가 작아(총 36명) 통합 신뢰구간(−0.216 ~ +0.459)이 0을 지나므로 통계적 확정은 더 큰 표본이 필요합니다.</span>
+        </div>
       </div>
     </div>
   </div>
-  <div class="source">
-    <span>순열검정 2만회 p=0.537 · Welch t p=0.525 · Mann-Whitney p=0.767 · Hedges' g=+0.27</span>
-    <span class="n">04_experiment.ipynb · test 셀</span>
-  </div>
-  <span class="timing">30초</span>
 </section>
 
-<!-- ══ 7. 마무리 ════════════════════════════════════════════════ -->
-<section class="slide closing">
-  <div class="closing-inner">
-    <nav class="nav">
-      <span class="pill">이 옷, 얼마일까요?</span>
-      <span class="right">07 / 07</span>
-    </nav>
-    <div style="flex:1"></div>
-    <h1>데이터는 상관을,<br>실험은 인과를<br>보여준다</h1>
-    <p class="lead muted" style="margin-top:20px">
-      관측에서는 <strong>18배</strong>라는 큰 차이가 보였습니다.<br>
-      변수 하나만 통제해 실험하니, 차이를 <strong>확정조차 못 했습니다.</strong>
-    </p>
-    <p class="refs">
-      [D-01] Kaggle · SSENSE Fashion Dataset (CC0) · 확인 2026-11-27<br>
-      [D-02] Hugging Face · DBQ/Net.a.Porter.Product.prices.South.Korea · 확인 2026-11-27<br>
-      [D-03] 직접 수집 · 가격 맞히기 실험 22명 · 2026-12-04~12 · 개인정보 미수집<br>
-      [M-01][M-02] Pexels 6044143 · Skylar Kang · Pexels License · 확인 2026-12-04<br>
-      분석 노트북: 01_eda · 02_market · 03_model · 04_experiment
-    </p>
+<!-- ═══ 8. 가상 브랜드 만들기 & 포지셔닝 ═══════════════════════════════════ -->
+<section class="slide" data-t="브랜드 설계 ① ATELIER NOON 포지셔닝" data-sec="4">
+  <nav class="nav">
+    <span class="pill">이 옷, 얼마일까요?</span>
+    <ol>
+      <li data-go="0">주제</li>
+      <li data-go="1">궁금한 점</li>
+      <li data-go="2">해결 · 관측</li>
+      <li data-go="5">해결 · 실험</li>
+      <li class="on" data-go="7">브랜드 가격 책정</li>
+      <li data-go="11">결론</li>
+    </ol>
+    <div class="nav-right"><span class="tag obs">관측</span><span>08 / 12</span></div>
+  </nav>
+  <div class="body">
+    <div class="stack" style="gap:4px">
+      <span class="qtag">Q4 브랜드 가격 책정 STEP 1 · 시장 내 포지션 정의 (07_brand_design.ipynb)</span>
+      <h2>가상 브랜드 ‘ATELIER NOON’ — 데이터로 빈자리를 찾다</h2>
+    </div>
+    <div class="cols narrow">
+      <div class="stack">
+        <p class="lede">
+          기존 448개 브랜드와 겹치지 않는 가상 브랜드 <strong>ATELIER NOON</strong>을 설정하고,
+          컨템포러리(<strong>ACNE STUDIOS</strong>) 위, 아방가르드 하이엔드(<strong>RICK OWENS</strong>) 아래로 포지션을 잡았습니다.
+        </p>
+        <div class="tw"><table>
+          <tr><th>포지션 기준 브랜드</th><th>입문</th><th>주력</th><th>상징</th><th>사다리</th></tr>
+          <tr><td>RICK OWENS <span style="color:var(--accent)">(상한)</span></td><td>352</td><td>998</td><td>2,060</td><td>5.84배</td></tr>
+          <tr class="lead"><td>동급군 7개 중앙값</td><td class="hi">305</td><td class="hi">790</td><td class="hi">1,198</td><td class="hi">3.93배</td></tr>
+          <tr><td>ACNE STUDIOS <span style="color:var(--ink-muted)">(하한)</span></td><td>240</td><td>440</td><td>750</td><td>3.12배</td></tr>
+        </table></div>
+        <p class="note">
+          <strong>선정 기준:</strong> 상징 칸 하나만 걸면 48개가 잡혀 입문가가 높은 하우스 브랜드가 섞입니다.
+          <strong>입문·주력·상징 세 칸 중앙값이 모두 두 기준 사이</strong>에 드는 브랜드만 남기니 114개 중 <strong>7개(상품 2,207개)</strong>가 나왔습니다.
+        </p>
+        <div class="peer">
+          <div><b>ISABEL MARANT</b><span>275 / 790 / 890</span></div>
+          <div><b>OFF-WHITE</b><span>350 / 990 / 920</span></div>
+          <div><b>TOTEME</b><span>305 / 450 / 925</span></div>
+          <div><b>MONCLER</b><span>315 / 765 / 1,198</span></div>
+          <div><b>MISSONI</b><span>243 / 915 / 1,310</span></div>
+          <div><b>GALLERY DEPT.</b><span>250 / 800 / 1,495</span></div>
+          <div><b>THOM SWEENEY</b><span>340 / 515 / 1,783</span></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="photo wide" style="aspect-ratio:4/3">
+          <img src="images/09_mood.jpg" alt="콘크리트 바닥에 쌓인 차콜 울, 매트 블랙 레더, 웜 토프 울 원단 [M-04]">
+          <span class="photo-caption">ATELIER NOON 소재 무드보드 [M-04]</span>
+        </div>
+        <p class="punch">세 칸 모두 기준 사이에 선 동급군은 <em>114개 중 7개</em></p>
+      </div>
+    </div>
   </div>
-  <span class="timing">20초</span>
+</section>
+
+<!-- ═══ 9. 브랜드 가격 사다리 & 연출 설계 ═════════════════════════════════ -->
+<section class="slide" data-t="브랜드 설계 ② 3단계 가격 사다리와 연출" data-sec="4">
+  <nav class="nav">
+    <span class="pill">이 옷, 얼마일까요?</span>
+    <ol>
+      <li data-go="0">주제</li>
+      <li data-go="1">궁금한 점</li>
+      <li data-go="2">해결 · 관측</li>
+      <li data-go="5">해결 · 실험</li>
+      <li class="on" data-go="7">브랜드 가격 책정</li>
+      <li data-go="11">결론</li>
+    </ol>
+    <div class="nav-right"><span class="tag obs">관측</span><span class="tag exp">실험 반영</span><span>09 / 12</span></div>
+  </nav>
+  <div class="body">
+    <div class="stack" style="gap:4px">
+      <span class="qtag">Q4 브랜드 가격 책정 STEP 2 · 단계별 기준가 &amp; 제시 방식 설계 (07b_price_ladder.csv)</span>
+      <h2>지어낸 숫자 없이, 동급군 7개의 실측 중앙값을 그대로 책정했다</h2>
+    </div>
+    <div class="ladder3">
+      <div class="rung">
+        <i>입문 · 티셔츠·양말·소품</i>
+        <b><span data-count="305">305</span> USD</b>
+        <em>동급군 입문 중앙값 305 그대로 적용 (ACNE 240 대비 1.27배)</em>
+      </div>
+      <div class="rung">
+        <i>주력 · 니트·셔츠·트라우저</i>
+        <b><span data-count="790">790</span> USD</b>
+        <em>동급군 주력 중앙값 790 그대로 적용 (ACNE 440 대비 1.80배)</em>
+      </div>
+      <div class="rung top">
+        <i>상징 · 코트·재킷·가방·부츠</i>
+        <b><span data-count="1200" data-fmt="comma">1,200</span> USD</b>
+        <em>동급군 상징 중앙값 1,198을 1,200으로 반올림 (RICK 2,060 대비 0.58배)</em>
+      </div>
+    </div>
+    <div class="cols">
+      <div class="chart-box">
+        <div class="chart-head">
+          <div class="chart-title">상·하한 브랜드 대비 ATELIER NOON 사다리 (USD)</div>
+          <div class="chart-sub">ACNE 3.12배 · ATELIER NOON 3.93배 · RICK OWENS 5.84배</div>
+        </div>
+        <svg viewBox="0 0 440 165" role="img" aria-label="ACNE STUDIOS, ATELIER NOON, RICK OWENS 3단계 가격 비교">
+          <line x1="20" y1="130" x2="420" y2="130" stroke="#38383c"/>
+          <!-- ACNE: 240, 440, 750 (scale: /2060 * 102) -->
+          <rect class="bar-y d1" x="34" y="118" width="24" height="12" rx="2" fill="#48484a"/>
+          <rect class="bar-y d2" x="62" y="108" width="24" height="22" rx="2" fill="#636366"/>
+          <rect class="bar-y d3" x="90" y="93"  width="24" height="37" rx="2" fill="#8e8e93"/>
+          <text class="ax-b" x="74" y="146" text-anchor="middle">ACNE STUDIOS</text>
+          <text class="ax" x="74" y="160" text-anchor="middle">240 · 440 · 750 (3.12배)</text>
+
+          <!-- ATELIER NOON: 305, 790, 1200 -->
+          <rect class="bar-y d2" x="178" y="115" width="24" height="15" rx="2" fill="#5b9bd5"/>
+          <rect class="bar-y d3" x="206" y="91"  width="24" height="39" rx="2" fill="#2997ff"/>
+          <rect class="bar-y d4" x="234" y="71"  width="24" height="59" rx="2" fill="#2997ff"/>
+          <text class="vl" x="218" y="61" text-anchor="middle" style="font-size:12px;fill:#2997ff">305 · 790 · 1,200</text>
+          <text class="ax-b" x="218" y="146" text-anchor="middle" style="fill:#fff">ATELIER NOON</text>
+          <text class="vs" x="218" y="160" text-anchor="middle" style="font-size:11px">3.93배 (시장 3.61배)</text>
+
+          <!-- RICK OWENS: 352, 998, 2060 -->
+          <rect class="bar-y d3" x="322" y="113" width="24" height="17" rx="2" fill="#48484a"/>
+          <rect class="bar-y d4" x="350" y="81"  width="24" height="49" rx="2" fill="#636366"/>
+          <rect class="bar-y d5" x="378" y="28"  width="24" height="102" rx="2" fill="#8e8e93"/>
+          <text class="ax" x="390" y="21" text-anchor="middle">2,060</text>
+          <text class="ax-b" x="362" y="146" text-anchor="middle">RICK OWENS</text>
+          <text class="ax" x="362" y="160" text-anchor="middle">352 · 998 · 2,060 (5.84배)</text>
+        </svg>
+      </div>
+      <div class="stack">
+        <div class="trio">
+          <figure>
+            <div class="photo"><img src="images/09_entry.jpg" alt="콘크리트 위 개어진 차콜 면 티셔츠 [M-08]"></div>
+            <b>입문 · 접힘 연출</b><span>코튼 티셔츠 295 USD</span>
+          </figure>
+          <figure>
+            <div class="photo"><img src="images/09_core.jpg" alt="금속 행거의 차콜 울 리브 니트 [M-09]"></div>
+            <b>주력 · 행거 연출</b><span>울 니트 840 USD</span>
+          </figure>
+          <figure class="top">
+            <div class="photo"><img src="images/09_icon.jpg" alt="드레스폼 위의 오버사이즈 울 코트 [M-11]"></div>
+            <b>상징 · 드레스폼</b><span>쇼피스 코트 2,300 USD</span>
+          </figure>
+        </div>
+        <p class="note">
+          <strong>실험 반영:</strong> 설문 실험에서 배경과 배치 단서가 구매 의향과 가격 해석 폭을 움직였으므로,
+          동일한 무채색 팔레트 위에서 <strong>접힘 → 행거 → 드레스폼</strong> 순으로 진열 격을 계단화했습니다. (가상 설계안 예시 · 실존 판매 상품 아님)
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 10. 컬렉션 30벌 품목별 가격 책정 ════════════════════════════════ -->
+<section class="slide" data-t="브랜드 설계 ③ 컬렉션 30벌 품목별 가격 책정" data-sec="4">
+  <nav class="nav">
+    <span class="pill">이 옷, 얼마일까요?</span>
+    <ol>
+      <li data-go="0">주제</li>
+      <li data-go="1">궁금한 점</li>
+      <li data-go="2">해결 · 관측</li>
+      <li data-go="5">해결 · 실험</li>
+      <li class="on" data-go="7">브랜드 가격 책정</li>
+      <li data-go="11">결론</li>
+    </ol>
+    <div class="nav-right"><span class="tag obs">관측</span><span>10 / 12</span></div>
+  </nav>
+  <div class="body">
+    <div class="stack" style="gap:4px">
+      <span class="qtag">Q4 브랜드 가격 책정 STEP 3 · 동급군 구성비 25:44:31 및 품목별 실측 중앙값 적용 (07f_lineup.csv)</span>
+      <h2>첫 컬렉션 30벌 가격표 — 상징 9벌이 전체 정가의 50.3%를 만든다</h2>
+    </div>
+    <div class="chart-box">
+      <div class="chart-head">
+        <div class="chart-title">30벌 라인업 정가 분포 (USD) — 점에 마우스를 올리면 품목과 가격 근거가 보입니다</div>
+        <div class="chart-sub">총 정가 합계 24,177 USD · 입문 8 · 주력 13 · 상징 9벌</div>
+      </div>
+      <svg id="lineup-svg" viewBox="0 0 920 132" role="img" aria-label="30벌 라인업 정가 분포 점 그래프"></svg>
+    </div>
+    <div class="cols">
+      <div class="tw"><table>
+        <tr><th>단계</th><th>벌수 (비중)</th><th>품목별 가격대</th><th>정가 소계</th><th>금액 비중</th></tr>
+        <tr><td>입문</td><td>8벌 (26.7%)</td><td>150 ~ 360 USD</td><td>2,125</td><td>8.8%</td></tr>
+        <tr><td>주력</td><td>13벌 (43.3%)</td><td>585 ~ 1,298 USD</td><td>9,902</td><td>41.0%</td></tr>
+        <tr class="lead"><td>상징</td><td>9벌 (30.0%)</td><td>610 ~ 2,700 USD</td><td class="hi">12,150</td><td class="hi">50.3%</td></tr>
+      </table></div>
+      <div class="cols narrow" style="gap:14px">
+        <div class="photo pair">
+          <img src="images/11_showpiece.jpg" alt="행거에 걸린 오버사이즈 울 코트와 레더 블루종 쇼피스 2벌 [M-05]">
+          <span class="photo-caption">쇼피스 2벌 [M-05]</span>
+        </div>
+        <div class="stack" style="gap:6px">
+          <h3>쇼피스 2벌 (전체의 6.7%)</h3>
+          <p class="note">
+            • <strong>울 코트 2,300 USD</strong> (동급군 95분위 2,286 반올림)<br>
+            • <strong>레더 블루종 2,700 USD</strong> (동급군 아우터 90분위)
+          </p>
+          <p class="note">
+            시장 실측 쇼피스 비중(6.09%)과 같은 자리에 둔 2벌이 총 정가의 <strong style="color:var(--accent)">20.7%(5,000 USD)</strong>를 차지합니다.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 11. 설계 검증 & 할인·운영 전략 ══════════════════════════════════ -->
+<section class="slide" data-t="브랜드 설계 ④ 가격 검증과 운영 원칙" data-sec="4">
+  <nav class="nav">
+    <span class="pill">이 옷, 얼마일까요?</span>
+    <ol>
+      <li data-go="0">주제</li>
+      <li data-go="1">궁금한 점</li>
+      <li data-go="2">해결 · 관측</li>
+      <li data-go="5">해결 · 실험</li>
+      <li class="on" data-go="7">브랜드 가격 책정</li>
+      <li data-go="11">결론</li>
+    </ol>
+    <div class="nav-right"><span class="tag obs">관측</span><span class="tag exp">실험 반영</span><span>11 / 12</span></div>
+  </nav>
+  <div class="body">
+    <div class="stack" style="gap:4px">
+      <span class="qtag">Q4 브랜드 가격 책정 STEP 4 · 실현 중앙값 점검 및 할인·앵커 가이드 (07g · 07h)</span>
+      <h2>품목표를 채우면 사다리는 4.73배로 실현되고, 할인은 주력에만 연다</h2>
+    </div>
+    <div class="cols">
+      <div class="chart-box">
+        <div class="chart-head">
+          <div class="chart-title">설계 제안가 vs 30벌 실제 실현 중앙값 (07h)</div>
+          <div class="chart-sub">설계 3.93배 → 실현 4.73배</div>
+        </div>
+        <svg viewBox="0 0 440 162" role="img" aria-label="설계 제안가와 라인업 실현 중앙값 비교">
+          <text class="ax-b" x="0" y="24">입문</text>
+          <rect class="bar-x d1" x="50" y="10" width="80" height="12" rx="2" fill="#5a5a5e"/>
+          <text class="ax" x="136" y="20">설계 305</text>
+          <rect class="bar-x d2" x="50" y="24" width="75" height="12" rx="2" fill="#5b9bd5"/>
+          <text class="ax-b" x="131" y="34">실현 287.5 (−5.7%)</text>
+
+          <text class="ax-b" x="0" y="72">주력</text>
+          <rect class="bar-x d2" x="50" y="58" width="206" height="12" rx="2" fill="#5a5a5e"/>
+          <text class="ax" x="262" y="68">설계 790</text>
+          <rect class="bar-x d3" x="50" y="72" width="198" height="12" rx="2" fill="#5b9bd5"/>
+          <text class="ax-b" x="254" y="82">실현 758 (−4.1%)</text>
+
+          <text class="ax-b" x="0" y="120">상징</text>
+          <rect class="bar-x d3" x="50" y="106" width="313" height="12" rx="2" fill="#5a5a5e"/>
+          <text class="ax" x="369" y="116">설계 1,200</text>
+          <rect class="bar-x d4" x="50" y="120" width="355" height="12" rx="2" fill="#2997ff"/>
+          <text class="vs" x="56" y="150">실현 1,360 (+13.3%) · 아우터 비중 영향</text>
+        </svg>
+        <p class="small">
+          30벌 안에서는 상징 칸에 신발·가방을 많이 깔 수 없어 아우터 쪽으로 중앙값이 끌려가지만,
+          여전히 ACNE(3.12배)와 RICK OWENS(5.84배) 범위 안에 들어갑니다.
+        </p>
+      </div>
+
+      <div class="stack">
+        <div class="chart-box">
+          <div class="chart-head">
+            <div class="chart-title">동급군 7개 실측 기반 할인 정책 (07g_discount_policy.csv)</div>
+            <div class="chart-sub">동급군 할인 깊이 중앙값 45.1%</div>
+          </div>
+          <svg viewBox="0 0 460 120" role="img" aria-label="동급군 할인 비율 입문 11.3%, 주력 26.1%, 상징 12.0%">
+            <text class="ax-b" x="0" y="24">입문</text>
+            <rect x="48" y="12" width="196" height="16" rx="3" fill="#222225"/>
+            <rect class="bar-x d1" x="48" y="12" width="64" height="16" rx="3" fill="#5b9bd5"/>
+            <text class="vs" x="254" y="24">동급군 11.3% (시장 13.2%)</text>
+
+            <text class="ax-b" x="0" y="60">주력</text>
+            <rect x="48" y="48" width="196" height="16" rx="3" fill="#222225"/>
+            <rect class="bar-x d2" x="48" y="48" width="149" height="16" rx="3" fill="#2997ff"/>
+            <text class="vl" x="254" y="60">동급군 26.1% (시장 34.3%)</text>
+
+            <text class="ax-b" x="0" y="96">상징</text>
+            <rect x="48" y="84" width="196" height="16" rx="3" fill="#222225"/>
+            <rect class="bar-x d3" x="48" y="84" width="68" height="16" rx="3" fill="#5b9bd5"/>
+            <text class="vs" x="254" y="96">동급군 12.0% (시장 22.2%)</text>
+          </svg>
+        </div>
+
+        <p class="note">
+          <strong>운영 원칙 ① 할인 방어:</strong> 입문(11.3%)과 상징(12.0%) 정가는 지키고, 물량이 모인 주력(26.1%)만 시즌 할인을 엽니다.<br>
+          <strong>운영 원칙 ② 연출 통제:</strong> 실험에서 쇼피스·배경 단서가 가격 해석 폭을 넓힌 만큼, 룩북에선 상징 쇼피스만 별도 앵커로 세우고 주력·입문은 소재·스펙을 명기해 인식 편차를 줄입니다.
+        </p>
+        <div class="limit-inline">
+          <b>간단한 한계</b>
+          <span>2023-11-17 단일 스냅샷 관측 기반의 가격 설계안이며 판매량 예측은 포함되지 않습니다.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 12. 결론 & 출처 ═══════════════════════════════════════════════════ -->
+<section class="slide dark" data-t="결론 및 출처" data-sec="5">
+  <nav class="nav">
+    <span class="pill">이 옷, 얼마일까요?</span>
+    <ol>
+      <li data-go="0">주제</li>
+      <li data-go="1">궁금한 점</li>
+      <li data-go="2">해결 · 관측</li>
+      <li data-go="5">해결 · 실험</li>
+      <li data-go="7">브랜드 가격 책정</li>
+      <li class="on" data-go="11">결론</li>
+    </ol>
+    <div class="nav-right"><span class="tag obs">관측</span><span class="tag exp">실험</span><span>12 / 12</span></div>
+  </nav>
+  <div class="body">
+    <div class="stack" style="gap:6px">
+      <h2>데이터로 시장의 사다리를 읽고,<br>실험으로 단서를 검증해 가격을 짓다</h2>
+      <p class="punch" style="font-size:clamp(16px,2vw,26px)">
+        관측은 <em>3.09배</em>의 가격 구조를, 실험은 <em>해석의 퍼짐(7.34배·2.68배)</em>을 보여주었습니다
+      </p>
+    </div>
+    <div class="flow4">
+      <div class="flow-step">
+        <i>1 · 주제</i>
+        <b>이 옷, 얼마일까요?</b>
+        <span>최고가 21,900 USD와 40 USD 양말이 공존하는 패션 가격표</span>
+      </div>
+      <div class="flow-step">
+        <i>2 · 궁금한 점</i>
+        <b>격차·사다리·단서</b>
+        <span>브랜드 격차, 3단계 배치, 시각 단서의 실제 영향</span>
+      </div>
+      <div class="flow-step">
+        <i>3 · 관측 &amp; 실험</i>
+        <b>구조와 단서 확인</b>
+        <span>3.09배 계단, 입문 최소 할인(13.2%), 단서의 분산 확대 효과</span>
+      </div>
+      <div class="flow-step" style="border-color:rgba(41,151,255,.45)">
+        <i>4 · ATELIER NOON</i>
+        <b>30벌 가격표 완성</b>
+        <span>305·790·1,200 USD (실현 4.73배), 총 24,177 USD · 쇼피스 20.7%</span>
+      </div>
+    </div>
+    <div class="ref-grid">
+      <div class="ref-item">
+        <b>[D-01][D-02] 시장·모델 데이터 (관측)</b> · 확인 2026-11-27<br>
+        <a href="https://www.kaggle.com/datasets/justinpakzad/ssense-fashion-dataset" target="_blank" rel="noopener">Kaggle SSENSE (CC0)</a> ·
+        <a href="https://huggingface.co/datasets/DBQ/Net.a.Porter.Product.prices.South.Korea" target="_blank" rel="noopener">HF DBQ NAP KR</a> (02_market · 03_model)
+      </div>
+      <div class="ref-item">
+        <b>[D-05][D-06][D-07] 가격 사다리·브랜드 설계 (관측)</b> · 확인 2026-12-16<br>
+        <a href="https://huggingface.co/datasets/DBQ/Net.a.Porter.Product.prices.United.States" target="_blank" rel="noopener">NAP US</a> +
+        <a href="https://huggingface.co/datasets/DBQ/Mr.Porter.Product.prices.United.States" target="_blank" rel="noopener">MRP US</a> → 57,905행 (05 · 06 · 07)
+      </div>
+      <div class="ref-item">
+        <b>[D-03][D-08] 통제 설문 실험 1·2차 (실험)</b> · 수집 2026-12-04~17<br>
+        <a href="https://4yb567d74v-gif.github.io/price-image-experiment/" target="_blank" rel="noopener">1차 배경 톤 (22명)</a> ·
+        <a href="https://4yb567d74v-gif.github.io/price-anchor-experiment/" target="_blank" rel="noopener">2차 쇼피스 앵커 (14명)</a> (04 · 08)
+      </div>
+      <div class="ref-item">
+        <b>[M-01]~[M-11] 자극·에디토리얼 이미지</b> · 확인 2026-12-04~17<br>
+        <a href="https://www.pexels.com/photo/modern-black-leather-jacket-on-white-background-6044143/" target="_blank" rel="noopener">Pexels 6044143 (Skylar Kang)</a> · Midjourney 유료 생성물 9종 (로고·텍스트 미포함)
+      </div>
+    </div>
+  </div>
 </section>
 
 </main>
+
+<!-- 하단 고정 진행 & 내비게이션 -->
+<div class="deck-footer" aria-label="슬라이드 제어">
+  <div class="dots" id="dots"></div>
+  <div class="controls">
+    <button type="button" class="ctrl-btn" id="btn-grid" title="전체 보기 (G)">전체 보기</button>
+    <button type="button" class="ctrl-btn" id="btn-prev" title="이전 (←)">← 이전</button>
+    <button type="button" class="ctrl-btn" id="btn-next" title="다음 (→)">다음 →</button>
+    <div class="pageno" id="pageno">1</div>
+  </div>
+</div>
+</div>
+
+<!-- 전체 슬라이드 오버뷰 모달 -->
+<div class="overview" id="overview" aria-hidden="true">
+  <div class="ov-head">
+    <h3 style="font-size:20px">전체 슬라이드 한눈에 보기 (12장)</h3>
+    <button type="button" class="ctrl-btn" id="btn-close-ov">닫기 (ESC)</button>
+  </div>
+  <div class="ov-grid" id="ov-grid"></div>
+</div>
+
+<!-- SVG 인터랙티브 툴팁 -->
+<div class="svg-tip" id="svg-tip" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  var slides = [].slice.call(document.querySelectorAll(".slide"));
+  var dotsEl = document.getElementById("dots");
+  var pageNoEl = document.getElementById("pageno");
+  var prevBtn = document.getElementById("btn-prev");
+  var nextBtn = document.getElementById("btn-next");
+  var gridBtn = document.getElementById("btn-grid");
+  var closeOvBtn = document.getElementById("btn-close-ov");
+  var overviewEl = document.getElementById("overview");
+  var ovGridEl = document.getElementById("ov-grid");
+  var tipEl = document.getElementById("svg-tip");
+  var cur = 0;
+
+  function el(tag, attrs, text) {
+    var node = document.createElementNS(NS, tag);
+    for (var k in attrs) node.setAttribute(k, attrs[k]);
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function showTip(evt, title, body) {
+    tipEl.innerHTML = "<b>" + title + "</b>" + body;
+    tipEl.classList.add("show");
+    var x = evt.clientX + 14;
+    var y = evt.clientY - 12;
+    if (x + 270 > window.innerWidth) x = evt.clientX - 270;
+    if (y + 90 > window.innerHeight) y = window.innerHeight - 96;
+    tipEl.style.left = Math.max(8, x) + "px";
+    tipEl.style.top = Math.max(8, y) + "px";
+  }
+
+  function hideTip() {
+    tipEl.classList.remove("show");
+  }
+
+  /* ── 1. RQ1 인터랙티브 차트 (티셔츠 / 후디 / 스니커즈) ─────────────────── */
+  var RQ1_DATA = {
+    tshirt: {
+      title: "티셔츠 브랜드별 가격 중앙값 — 18.12배 차이",
+      sub: "상품 10개 이상 51개 브랜드 · 859개 상품 (상위 4 · 하위 4, EUR)",
+      max: 720,
+      rows: [
+        { b: "Burberry (n=14)", v: 702.0, top: true },
+        { b: "Balenciaga (n=27)", v: 696.5 },
+        { b: "Givenchy (n=30)", v: 572.0 },
+        { b: "The Row (n=34)", v: 544.3 },
+        { sep: "가운데 43개 브랜드 생략" },
+        { b: "Skims (n=15)", v: 50.7 },
+        { b: "Awake NY (n=15)", v: 50.7 },
+        { b: "Dime (n=35)", v: 46.1 },
+        { b: "Praying (n=12)", v: 38.7, bot: true }
+      ]
+    },
+    hoodie: {
+      title: "후디·스웨트 브랜드별 가격 중앙값 — 19.29배 차이",
+      sub: "상품 10개 이상 26개 브랜드 · 466개 상품 (상위 4 · 하위 4, EUR)",
+      max: 1300,
+      rows: [
+        { b: "Gucci (n=19)", v: 1245.4, top: true },
+        { b: "Burberry (n=14)", v: 1177.1 },
+        { b: "Balenciaga (n=19)", v: 1130.1 },
+        { b: "Givenchy (n=11)", v: 1050.0 },
+        { sep: "가운데 18개 브랜드 생략" },
+        { b: "Carhartt WIP (n=19)", v: 110.7 },
+        { b: "Dime (n=43)", v: 101.5 },
+        { b: "Nike Jordan (n=13)", v: 73.8 },
+        { b: "Nike (n=41)", v: 64.6, bot: true }
+      ]
+    },
+    sneaker: {
+      title: "스니커즈 브랜드별 가격 중앙값 — 12.78배 차이",
+      sub: "상품 10개 이상 35개 브랜드 · 1,128개 상품 (상위 4 · 하위 4, EUR)",
+      max: 1120,
+      rows: [
+        { b: "Balenciaga (n=48)", v: 1060.9, top: true },
+        { b: "Rick Owens (n=12)", v: 964.0 },
+        { b: "Gucci (n=38)", v: 876.4 },
+        { b: "Bottega Veneta (n=14)", v: 850.0 },
+        { sep: "가운데 27개 브랜드 생략" },
+        { b: "New Balance (n=29)", v: 129.2 },
+        { b: "Nike Jordan (n=27)", v: 124.5 },
+        { b: "Adidas Orig. (n=56)", v: 110.7 },
+        { b: "Converse (n=67)", v: 83.0, bot: true }
+      ]
+    }
+  };
+
+  function renderRQ1(cat) {
+    var cfg = RQ1_DATA[cat];
+    document.getElementById("rq1-title").textContent = cfg.title;
+    document.getElementById("rq1-sub").textContent = cfg.sub;
+    var svg = document.getElementById("rq1-svg");
+    svg.innerHTML = "";
+    var y = 10, x0 = 136, maxW = 284;
+    cfg.rows.forEach(function (r, idx) {
+      if (r.sep) {
+        svg.appendChild(el("line", { x1: 0, y1: y + 7, x2: 470, y2: y + 7, stroke: "#48484c", "stroke-dasharray": "3 4" }));
+        svg.appendChild(el("text", { class: "ax", x: 468, y: y + 4, "text-anchor": "end" }, r.sep));
+        y += 16;
+        return;
+      }
+      var w = Math.max(8, (r.v / cfg.max) * maxW);
+      var fill = r.top ? "#2997ff" : (r.bot ? "#ff7a45" : "#5a5a60");
+      svg.appendChild(el("text", { class: "ax-b", x: 0, y: y + 13 }, r.b));
+      var rect = el("rect", {
+        class: "bar-x",
+        style: "animation-delay:" + (0.08 + idx * 0.04) + "s",
+        x: x0, y: y + 2, width: w.toFixed(1), height: 14, rx: 3, fill: fill
+      });
+      rect.addEventListener("mousemove", function (e) {
+        showTip(e, r.b, "중앙값: <b>" + r.v.toFixed(1) + " EUR</b>");
+      });
+      rect.addEventListener("mouseleave", hideTip);
+      svg.appendChild(rect);
+      var lblClass = r.top ? "vs" : (r.bot ? "vw" : "ax-b");
+      svg.appendChild(el("text", { class: lblClass, x: (x0 + w + 6).toFixed(1), y: y + 13 }, Math.round(r.v).toLocaleString() + " €"));
+      y += 23;
+    });
+  }
+
+  document.getElementById("rq1-tabs").addEventListener("click", function (e) {
+    var btn = e.target.closest(".tab-btn");
+    if (!btn) return;
+    [].slice.call(this.querySelectorAll(".tab-btn")).forEach(function (b) { b.classList.remove("active"); });
+    btn.classList.add("active");
+    renderRQ1(btn.getAttribute("data-cat"));
+  });
+  renderRQ1("tshirt");
+
+  /* ── 2. 실험 1 & 2 점 분포 SVG ─────────────────────────────────────────── */
+  function renderExperiments() {
+    var svg1 = document.getElementById("exp1-svg");
+    var A1 = [38250, 47000, 49000, 49000, 50000, 58000, 59000, 59000, 80000, 80000, 90000];
+    var B1 = [14000, 15000, 38000, 50000, 58000, 59000, 70000, 79900, 90000, 129000, 159000];
+    var xMin = 66, xMax = 442;
+    function mapX(v) { return xMin + (v / 165000) * (xMax - xMin); }
+
+    svg1.appendChild(el("line", { x1: xMin, y1: 128, x2: xMax, y2: 128, stroke: "#38383c" }));
+    [0, 40000, 80000, 120000, 160000].forEach(function (tick) {
+      var tx = mapX(tick);
+      svg1.appendChild(el("line", { x1: tx, y1: 16, x2: tx, y2: 128, stroke: "#28282c" }));
+      svg1.appendChild(el("text", { class: "ax", x: tx, y: 144, "text-anchor": "middle" }, tick === 0 ? "0" : (tick / 10000) + "만원"));
+    });
+
+    svg1.appendChild(el("text", { class: "ax-b", x: 0, y: 48 }, "A 밝은배경"));
+    svg1.appendChild(el("line", { x1: mapX(38250), y1: 44, x2: mapX(90000), y2: 44, stroke: "#636366", "stroke-width": 3, "stroke-linecap": "round" }));
+    A1.forEach(function (v, idx) {
+      var cx = mapX(v);
+      var cy = 44 + (idx % 2 === 0 && idx > 0 && A1[idx - 1] === v ? -7 : 0);
+      var c = el("circle", {
+        class: "dot-pop",
+        style: "animation-delay:" + (0.12 + idx * 0.03) + "s",
+        cx: cx.toFixed(1), cy: cy, r: 5.5, fill: "#a1a1a6", stroke: "#1c1c1e", "stroke-width": 1.2
+      });
+      c.addEventListener("mousemove", function (e) { showTip(e, "1차 A군 (밝은 배경)", "응답 추정가: " + v.toLocaleString() + "원"); });
+      c.addEventListener("mouseleave", hideTip);
+      svg1.appendChild(c);
+    });
+    svg1.appendChild(el("text", { class: "ax", x: mapX(64000), y: 26, "text-anchor": "middle" }, "범위 2.4배 (38,250~90,000원)"));
+
+    svg1.appendChild(el("text", { class: "vs", x: 0, y: 98 }, "B 회색배경"));
+    svg1.appendChild(el("line", { x1: mapX(14000), y1: 94, x2: mapX(159000), y2: 94, stroke: "rgba(41,151,255,0.45)", "stroke-width": 4, "stroke-linecap": "round" }));
+    B1.forEach(function (v, idx) {
+      var cx = mapX(v);
+      var c = el("circle", {
+        class: "dot-pop",
+        style: "animation-delay:" + (0.28 + idx * 0.035) + "s",
+        cx: cx.toFixed(1), cy: 94, r: 6, fill: "#2997ff", stroke: "#1c1c1e", "stroke-width": 1.2
+      });
+      c.addEventListener("mousemove", function (e) { showTip(e, "1차 B군 (회색 배경)", "응답 추정가: " + v.toLocaleString() + "원"); });
+      c.addEventListener("mouseleave", hideTip);
+      svg1.appendChild(c);
+    });
+    svg1.appendChild(el("text", { class: "vs", x: mapX(14000), y: 76, "text-anchor": "start" }, "최저 14,000원"));
+    svg1.appendChild(el("text", { class: "vs", x: mapX(159000), y: 76, "text-anchor": "end" }, "최고 159,000원 (11.4배)"));
+
+    // 2차 실험 구간 분포
+    var svg2 = document.getElementById("exp2-svg");
+    var bands = [
+      { label: "5~10만 (2구간)", a: 1, b: 1 },
+      { label: "10~15만 (3구간)", a: 5, b: 2 },
+      { label: "15~20만 (4구간)", a: 2, b: 2 },
+      { label: "20~30만 (5구간)", a: 0, b: 1 }
+    ];
+    svg2.appendChild(el("line", { x1: 24, y1: 94, x2: 440, y2: 94, stroke: "#38383c" }));
+    svg2.appendChild(el("rect", { x: 320, y: 4, width: 10, height: 10, rx: 2, fill: "#6e6e73" }));
+    svg2.appendChild(el("text", { class: "ax", x: 334, y: 13 }, "A (n=8)"));
+    svg2.appendChild(el("rect", { x: 386, y: 4, width: 10, height: 10, rx: 2, fill: "#2997ff" }));
+    svg2.appendChild(el("text", { class: "ax-b", x: 400, y: 13 }, "B (n=6)"));
+
+    bands.forEach(function (bd, i) {
+      var gx = 52 + i * 100;
+      var hA = bd.a * 14;
+      var hB = bd.b * 14;
+      if (hA > 0) {
+        svg2.appendChild(el("rect", { class: "bar-y d1", x: gx, y: 94 - hA, width: 24, height: hA, rx: 3, fill: "#6e6e73" }));
+        svg2.appendChild(el("text", { class: "ax-b", x: gx + 12, y: 89 - hA, "text-anchor": "middle" }, bd.a + "명"));
+      }
+      if (hB > 0) {
+        svg2.appendChild(el("rect", { class: "bar-y d2", x: gx + 28, y: 94 - hB, width: 24, height: hB, rx: 3, fill: "#2997ff" }));
+        svg2.appendChild(el("text", { class: "vs", x: gx + 40, y: 89 - hB, "text-anchor": "middle" }, bd.b + "명"));
+      }
+      svg2.appendChild(el("text", { class: "ax", x: gx + 26, y: 110, "text-anchor": "middle" }, bd.label));
+    });
+  }
+  renderExperiments();
+
+  /* ── 3. 슬라이드 10: ATELIER NOON 30벌 라인업 점 그래프 ─────────────────── */
+  function renderLineup() {
+    var svg = document.getElementById("lineup-svg");
+    // 07f_lineup.csv 전체 30벌 데이터 (정확한 수량/정가/근거)
+    var items = [
+      { t: "상징", name: "레더 블루종 (쇼피스 2)", p: 2700, q: 1, r: "동급군 아우터 90분위 2,700 USD", show: true },
+      { t: "상징", name: "오버사이즈 울 코트 (쇼피스 1)", p: 2300, q: 1, r: "동급군 브랜드별 95분위 중앙값 2,286 반올림", show: true },
+      { t: "상징", name: "테일러드 재킷", p: 1390, q: 2, r: "동급군 JACKETS 중앙값 1,390 USD" },
+      { t: "상징", name: "레더 토트백", p: 1360, q: 1, r: "동급군 BAGS 중앙값 1,360 USD" },
+      { t: "상징", name: "레더 부츠", p: 895, q: 2, r: "동급군 BOOTS 중앙값 895 USD" },
+      { t: "상징", name: "로우탑 스니커즈", p: 610, q: 2, r: "동급군 SNEAKERS 중앙값 610 USD" },
+
+      { t: "주력", name: "실크 드레스", p: 1298, q: 1, r: "동급군 DRESSES 중앙값 1,297.5 USD" },
+      { t: "주력", name: "울 니트", p: 840, q: 3, r: "동급군 KNITWEAR 중앙값 840 USD" },
+      { t: "주력", name: "와이드 트라우저", p: 758, q: 3, r: "동급군 TROUSERS 중앙값 757.5 USD" },
+      { t: "주력", name: "스웨트셔츠", p: 730, q: 2, r: "동급군 SWEATS 중앙값 730 USD" },
+      { t: "주력", name: "데님", p: 590, q: 2, r: "동급군 JEANS 중앙값 590 USD" },
+      { t: "주력", name: "코튼 셔츠", p: 585, q: 2, r: "동급군 CASUAL SHIRTS 중앙값 585 USD" },
+
+      { t: "입문", name: "레더 벨트", p: 360, q: 1, r: "동급군 BELTS 중앙값 360 USD" },
+      { t: "입문", name: "선글라스", p: 330, q: 1, r: "동급군 SUNGLASSES 중앙값 330 USD" },
+      { t: "입문", name: "코튼 티셔츠", p: 295, q: 2, r: "동급군 T-SHIRTS 중앙값 295 USD" },
+      { t: "입문", name: "비니", p: 280, q: 1, r: "동급군 HATS 중앙값 280 USD" },
+      { t: "입문", name: "울 스카프", p: 265, q: 1, r: "동급군 SCARVES 중앙값 265 USD" },
+      { t: "입문", name: "립 삭스", p: 150, q: 2, r: "동급군 SOCKS 중앙값 150 USD" }
+    ];
+
+    var x0 = 54, x1 = 890;
+    function mapX(p) { return x0 + (p / 2850) * (x1 - x0); }
+    svg.appendChild(el("line", { x1: x0, y1: 112, x2: x1, y2: 112, stroke: "#38383c" }));
+    [0, 500, 1000, 1500, 2000, 2500].forEach(function (tk) {
+      var tx = mapX(tk);
+      svg.appendChild(el("line", { x1: tx, y1: 14, x2: tx, y2: 112, stroke: "#28282c" }));
+      svg.appendChild(el("text", { class: "ax", x: tx, y: 126, "text-anchor": "middle" }, tk === 0 ? "0" : tk.toLocaleString() + " USD"));
+    });
+
+    var rowY = { "입문": 28, "주력": 58, "상징": 90 };
+    var rowColor = { "입문": "#7a7a80", "주력": "#a1a1a6", "상징": "#2997ff" };
+    svg.appendChild(el("text", { class: "ax-b", x: 0, y: 32 }, "입문 (8)"));
+    svg.appendChild(el("text", { class: "ax-b", x: 0, y: 62 }, "주력 (13)"));
+    svg.appendChild(el("text", { class: "vs", x: 0, y: 94 }, "상징 (9)"));
+
+    var idx = 0;
+    items.forEach(function (it) {
+      for (var k = 0; k < it.q; k++) {
+        idx++;
+        var cx = mapX(it.p);
+        var cy = rowY[it.t] + (k - (it.q - 1) / 2) * 7;
+        var dot = el("circle", {
+          class: "dot-pop",
+          style: "animation-delay:" + (0.06 + idx * 0.022) + "s;cursor:pointer",
+          cx: cx.toFixed(1),
+          cy: cy.toFixed(1),
+          r: it.show ? 7.5 : 5.5,
+          fill: it.show ? "#ff7a45" : rowColor[it.t],
+          stroke: "#1c1c1e",
+          "stroke-width": 1.3
+        });
+        (function (item, num) {
+          dot.addEventListener("mousemove", function (e) {
+            showTip(e, "[" + item.t + "] " + item.name + (item.q > 1 ? " (#" + num + ")" : ""),
+              "정가: <b>" + item.p.toLocaleString() + " USD</b><br>" + item.r);
+          });
+          dot.addEventListener("mouseleave", hideTip);
+        })(it, k + 1);
+        svg.appendChild(dot);
+
+        if (it.show) {
+          svg.appendChild(el("text", {
+            class: "vw",
+            x: cx.toFixed(1),
+            y: (cy - 12).toFixed(1),
+            "text-anchor": "middle",
+            style: "font-size:10.5px"
+          }, it.p.toLocaleString() + " USD"));
+        }
+      }
+    });
+  }
+  renderLineup();
+
+  /* ── 4. 슬라이드 6 A/B 인터랙티브 슬라이더 ─────────────────────────────── */
+  [].slice.call(document.querySelectorAll(".ab-range")).forEach(function (rng) {
+    var id = rng.getAttribute("data-target");
+    var topEl = document.getElementById(id + "-top");
+    var handleEl = document.getElementById(id + "-handle");
+    function update(val) {
+      topEl.style.width = val + "%";
+      handleEl.style.left = val + "%";
+      var img = topEl.querySelector("img");
+      if (img) img.style.width = (10000 / val) + "%";
+    }
+    rng.addEventListener("input", function () { update(Number(this.value)); });
+    update(50);
+  });
+
+  /* ── 5. 숫자 카운트업 애니메이션 ──────────────────────────────────────── */
+  var hasAnimatedOnce = false;
+  function animateCounts(slide) {
+    if (!hasAnimatedOnce) { hasAnimatedOnce = true; return; }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || window.innerWidth <= 780) return;
+    [].slice.call(slide.querySelectorAll("[data-count]")).forEach(function (node) {
+      var target = Number(node.getAttribute("data-count"));
+      var fmt = node.getAttribute("data-fmt");
+      var t0 = performance.now();
+      var dur = 380;
+      function tick(now) {
+        var p = Math.min(1, (now - t0) / dur);
+        var eased = 1 - Math.pow(1 - p, 3);
+        var val = Math.round(target * (0.7 + 0.3 * eased));
+        node.textContent = fmt === "comma" ? val.toLocaleString() : String(val);
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+
+  /* ── 6. 슬라이드 내비게이션 & 오버뷰 ──────────────────────────────────── */
+  slides.forEach(function (s, idx) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-label", (idx + 1) + "번 슬라이드로 이동");
+    b.addEventListener("click", function () { show(idx); });
+    dotsEl.appendChild(b);
+
+    var card = document.createElement("button");
+    card.type = "button";
+    card.className = "ov-card";
+    card.innerHTML = "<i>SLIDE " + String(idx + 1).padStart(2, "0") + "</i><b>" +
+      (s.getAttribute("data-t") || "") + "</b><span>클릭하여 이동</span>";
+    card.addEventListener("click", function () {
+      toggleOverview(false);
+      show(idx);
+    });
+    ovGridEl.appendChild(card);
+  });
+
+  var dotBtns = [].slice.call(dotsEl.querySelectorAll("button"));
+  var ovCards = [].slice.call(ovGridEl.querySelectorAll(".ov-card"));
+
+  function show(n) {
+    cur = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (s, k) { s.classList.toggle("on", k === cur); });
+    dotBtns.forEach(function (d, k) { d.classList.toggle("on", k === cur); });
+    ovCards.forEach(function (c, k) { c.classList.toggle("cur", k === cur); });
+    pageNoEl.textContent = String(cur + 1);
+    prevBtn.disabled = cur === 0;
+    nextBtn.disabled = cur === slides.length - 1;
+    hideTip();
+    animateCounts(slides[cur]);
+    if (location.hash !== "#" + (cur + 1)) {
+      history.replaceState(null, "", "#" + (cur + 1));
+    }
+  }
+
+  function toggleOverview(force) {
+    var open = force !== undefined ? force : !overviewEl.classList.contains("open");
+    overviewEl.classList.toggle("open", open);
+    overviewEl.setAttribute("aria-hidden", open ? "false" : "true");
+  }
+
+  document.getElementById("deck").addEventListener("click", function (e) {
+    var li = e.target.closest(".nav li[data-go]");
+    if (li) show(Number(li.getAttribute("data-go")));
+  });
+
+  prevBtn.addEventListener("click", function () { show(cur - 1); });
+  nextBtn.addEventListener("click", function () { show(cur + 1); });
+  gridBtn.addEventListener("click", function () { toggleOverview(); });
+  closeOvBtn.addEventListener("click", function () { toggleOverview(false); });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && overviewEl.classList.contains("open")) {
+      toggleOverview(false);
+      return;
+    }
+    if (e.key === "g" || e.key === "G") {
+      toggleOverview();
+      return;
+    }
+    if (overviewEl.classList.contains("open")) return;
+    if (e.target && e.target.tagName === "INPUT") return;
+    if (["ArrowRight", "ArrowDown", "PageDown", " "].indexOf(e.key) !== -1) {
+      show(cur + 1);
+      e.preventDefault();
+    } else if (["ArrowLeft", "ArrowUp", "PageUp"].indexOf(e.key) !== -1) {
+      show(cur - 1);
+      e.preventDefault();
+    } else if (e.key === "Home") {
+      show(0);
+      e.preventDefault();
+    } else if (e.key === "End") {
+      show(slides.length - 1);
+      e.preventDefault();
+    }
+  });
+
+  var touchX = null;
+  document.addEventListener("touchstart", function (e) {
+    if (e.target && e.target.tagName === "INPUT") return;
+    touchX = e.changedTouches[0].clientX;
+  }, { passive: true });
+  document.addEventListener("touchend", function (e) {
+    if (touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 55) show(cur + (dx < 0 ? 1 : -1));
+    touchX = null;
+  }, { passive: true });
+
+  var init = parseInt((location.hash || "#1").slice(1), 10);
+  show(isNaN(init) ? 0 : init - 1);
+})();
+</script>
 </body>
 </html>
