@@ -303,6 +303,11 @@ h3 {
 .cols.narrow { grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); }
 .cols.wide-right { grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr); }
 .cols.tie { align-items: stretch; }
+/* 좌우를 뒤집어 장마다 시선이 같은 쪽으로만 가지 않게 한다 */
+.cols.flip > *:first-child { order: 2; }
+.cols.flip > *:last-child  { order: 1; }
+.slide.on .cols.flip > *:first-child { animation-name: slideFromRight; }
+.slide.on .cols.flip > *:last-child  { animation-name: slideFromLeft; }
 .cols > * { min-width: 0; min-height: 0; }
 
 .stack {
@@ -1163,6 +1168,98 @@ tr.lead td { color: var(--ink); font-weight: 600; background: rgba(41, 151, 255,
 .slide.on .byline     { animation: riseIn 0.4s var(--ease-out) 0.34s both; }
 .slide.on .cover-meta { animation: fadeIn 0.5s ease 0.46s both; }
 
+/* ══ 발표용 정리 — 테두리 박스를 걷어내고 여백과 글자 크기로 위계를 만든다 ══
+   보고서처럼 보이던 가장 큰 원인이 '화면을 가득 메운 상자'였다.
+   내용은 그대로 두고 상자만 없앤다. */
+
+/* 차트는 상자 안이 아니라 배경 위에 그냥 놓인다 */
+.chart-box {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  gap: clamp(8px, 1.2vh, 14px);
+}
+.chart-title { font-size: clamp(13px, 1.25vw, 17px); font-weight: 600; color: var(--ink); }
+.chart-sub   { font-size: clamp(11px, 1.05vw, 13px); color: var(--ink-muted); }
+.chart-head  { gap: 10px; }
+
+/* 설명은 파란 상자가 아니라 왼쪽 선 하나로 */
+.reason-box {
+  background: none;
+  border: 0;
+  border-left: 2px solid var(--accent);
+  border-radius: 0;
+  padding: 2px 0 2px 14px;
+  font-size: clamp(12.5px, 1.2vw, 16px);
+  line-height: 1.6;
+}
+
+/* 한계는 작게, 조용히 */
+.limit-inline {
+  background: none;
+  border-left: 0;
+  padding: 0;
+  font-size: clamp(10.5px, 1vw, 12.5px);
+  opacity: 0.72;
+}
+
+/* 표도 상자를 벗는다 — 가로줄만 남긴다 */
+.tw { border: 0; background: none; border-radius: 0; }
+table { font-size: clamp(12px, 1.2vw, 16px); }
+th {
+  background: none;
+  font-size: clamp(10.5px, 1vw, 12px);
+  letter-spacing: 0.02em;
+  border-bottom: 1px solid var(--hairline);
+}
+th, td { padding: clamp(6px, 1.05vh, 11px) 10px; }
+td { border-bottom: 1px solid rgba(255, 255, 255, 0.055); }
+tr.lead td { background: none; color: var(--ink); font-weight: 700; }
+tr.lead td.hi { color: var(--accent); }
+
+/* 머리 칩은 라벨 한 줄로 */
+.qtag {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: clamp(11px, 1.05vw, 13px);
+  letter-spacing: 0.02em;
+  opacity: 0.95;
+}
+
+/* 제목은 더 크게, 본문 사이는 더 넓게 */
+h2 { font-size: clamp(26px, 3.6vw, 50px); line-height: 1.08; }
+.body { gap: clamp(14px, 2.4vh, 28px); }
+.stack { gap: clamp(10px, 1.7vh, 20px); }
+
+/* 통계 칸도 상자를 벗고 숫자만 크게 */
+.stats { gap: clamp(14px, 2vw, 34px); background: none; border: 0; border-radius: 0; padding: 0; }
+
+/* 결론 장의 흐름 칸과 출처도 상자를 벗는다 */
+.flow-step {
+  background: none;
+  border: 0;
+  border-top: 2px solid var(--hairline);
+  border-radius: 0;
+  padding: 10px 0 0;
+}
+.flow-step[style] { border-top-color: var(--accent) !important; }
+.ref-item {
+  background: none;
+  border: 0;
+  border-left: 1px solid var(--hairline);
+  border-radius: 0;
+  padding: 2px 0 2px 12px;
+}
+.stat {
+  background: none;
+  border: 0;
+  border-left: 1px solid var(--hairline);
+  border-radius: 0;
+  padding: 2px 0 2px 14px;
+}
+
 /* ── 계속 도는 미세 연출 ───────────────────────────────────────────────
    대부분의 시간은 멈춰 있고 아주 가끔 짧게 움직인다. 눈이 한 번씩 그쪽으로
    가되 읽기를 방해하지 않는 정도. prefers-reduced-motion 에서는 전부 꺼진다.
@@ -1207,6 +1304,7 @@ tr.lead td { color: var(--ink); font-weight: 600; background: rgba(41, 151, 255,
   width: 34%;
   pointer-events: none;
   background: linear-gradient(100deg, transparent, rgba(41, 151, 255, 0.10), transparent);
+  opacity: 0;                      /* 애니메이션이 꺼지면 아예 보이지 않아야 한다 */
   animation: sheen 9s ease-in-out 2s 6;
 }
 
