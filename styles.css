@@ -631,15 +631,82 @@ tr.lead td { color: var(--ink); font-weight: 600; background: rgba(41, 151, 255,
 
 .trio {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 740px;
+  width: 100%;
+  margin: 0 auto;
 }
 
-.trio figure { margin: 0; }
-.trio .photo { aspect-ratio: 1 / 1; max-height: clamp(110px, 19vh, 210px); }
-.trio b { display: block; font-size: clamp(11.5px, 1.15vw, 14.5px); margin-top: 6px; color: var(--ink); }
+.trio figure { margin: 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.trio .photo { width: min(100%, 195px); aspect-ratio: 1 / 1; max-height: clamp(140px, 24vh, 195px); }
+.trio b { display: block; font-size: clamp(12.5px, 1.2vw, 15.5px); margin-top: 8px; color: var(--ink); }
 .trio figure.top b { color: var(--accent); }
-.trio span { display: block; font-size: 10.5px; color: var(--ink-muted); margin-top: 2px; }
+.trio span { display: block; font-size: 11px; color: var(--ink-muted); margin-top: 3px; line-height: 1.4; }
+
+/* ── 반영 규칙 브리지 카드 (2x2) ──────────────────────────────────────── */
+.bridge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.bridge-card {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  padding: clamp(13px, 1.9vh, 20px) clamp(14px, 1.6vw, 22px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bridge-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bridge-head b {
+  font-family: var(--display);
+  font-size: clamp(14px, 1.35vw, 18px);
+  color: var(--ink);
+}
+
+.bridge-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 10px;
+  align-items: baseline;
+  font-size: clamp(11.5px, 1.08vw, 13.5px);
+  line-height: 1.48;
+  color: var(--ink-body);
+}
+
+.bridge-lbl {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.bridge-lbl.src { background: rgba(255, 255, 255, 0.08); color: var(--ink-muted); }
+.bridge-lbl.act { background: rgba(41, 151, 255, 0.16); color: var(--accent); }
+
+.reason-box {
+  background: rgba(41, 151, 255, 0.07);
+  border: 1px solid rgba(41, 151, 255, 0.28);
+  border-radius: 8px;
+  padding: 11px 14px;
+  font-size: clamp(11.5px, 1.08vw, 13.5px);
+  line-height: 1.5;
+  color: var(--ink-body);
+}
+
+.reason-box strong { color: var(--ink); }
+.reason-box b { color: var(--accent); }
 
 /* ── 실험 인터랙티브 비교 슬라이더/토글 ─────────────────────────────── */
 .ab-card {
@@ -953,6 +1020,8 @@ tr.lead td { color: var(--ink); font-weight: 600; background: rgba(41, 151, 255,
 .slide.on .ab-card,
 .slide.on .flow4,
 .slide.on .ref-grid,
+.slide.on .bridge-grid,
+.slide.on .reason-box,
 .slide.on .photo { animation: riseIn 0.34s var(--ease-out) 0.04s both; }
 
 .slide.on .q:nth-child(1) { animation: riseIn 0.48s var(--ease-out) 0.12s both; }
@@ -1056,6 +1125,7 @@ tr.lead td { color: var(--ink); font-weight: 600; background: rgba(41, 151, 255,
   .ladder3 { grid-template-columns: minmax(0, 1fr); }
   .flow4 { grid-template-columns: minmax(0, 1fr); }
   .ref-grid { grid-template-columns: minmax(0, 1fr); }
+  .bridge-grid { grid-template-columns: minmax(0, 1fr); }
   .ab-pair { grid-template-columns: minmax(0, 1fr); }
   .trio { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
   .trio .photo { max-height: 120px; }
