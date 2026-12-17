@@ -127,8 +127,8 @@
   </nav>
   <div class="body">
     <div class="stack" style="gap:4px">
-      <span class="qtag">Q1 해결 · SSENSE &amp; Net-a-Porter 67,706개 상품 분석 [D-01][D-02]</span>
-      <h2>같은 카테고리인데 최대 19배 차이 — 모델도 ‘브랜드’를 가장 많이 본다</h2>
+      <span class="qtag">Q1 · 상품 67,706개 [D-01][D-02]</span>
+      <h2>같은 카테고리인데 최대 19배 차이</h2>
     </div>
     <div class="cols wide-right">
       <div class="chart-box">
@@ -146,36 +146,13 @@
         <svg id="rq1-svg" viewBox="0 0 480 232" role="img" aria-label="카테고리별 브랜드 가격 중앙값 차이"></svg>
       </div>
       <div class="stack">
-        <div class="chart-box">
-          <div class="chart-head">
-            <div class="chart-title">랜덤포레스트 300그루 가격 예측 성능 (test R²)</div>
-            <div class="chart-sub">03_model.ipynb · 로그 가격 기준</div>
-          </div>
-          <svg viewBox="0 0 460 132" role="img" aria-label="전체 모델 R2 0.743, 소재 제외 0.743, 브랜드 제외 0.303, 기준선 0.239">
-            <text class="ax-b" x="0" y="20">전체 (브랜드+카테고리+소재)</text>
-            <rect class="bar-x d1" x="172" y="8" width="225" height="16" rx="3" fill="#2997ff"/>
-            <text class="vs" x="404" y="20">0.743</text>
-
-            <text class="ax-b" x="0" y="52">소재 키워드 제외</text>
-            <rect class="bar-x d2" x="172" y="40" width="225" height="16" rx="3" fill="#5b9bd5"/>
-            <text class="vl" x="404" y="52">0.743</text>
-
-            <text class="ax-b" x="0" y="84">브랜드 제외 (카테고리+소재)</text>
-            <rect class="bar-x d3" x="172" y="72" width="92" height="16" rx="3" fill="#636366"/>
-            <text class="vw" x="272" y="84">0.303 (-0.440)</text>
-
-            <text class="ax-b" x="0" y="116">기준선 (카테고리 평균만)</text>
-            <rect class="bar-x d4" x="172" y="104" width="72" height="16" rx="3" fill="#3a3a3c"/>
-            <text class="ax-b" x="252" y="116">0.239</text>
-          </svg>
-        </div>
         <div class="stats">
-          <div class="stat"><b class="acc">ρ = +0.82</b><span>로그 브랜드평균가와<br>가격의 스피어만 상관</span></div>
-          <div class="stat"><b>0.743 → 0.303</b><span>브랜드 제외 시<br>예측 R² 절반 이하</span></div>
+          <div class="stat"><b class="acc">ρ = +0.82</b><span>브랜드 평균가와 가격의 상관</span></div>
+          <div class="stat"><b>0.743 → 0.303</b><span>브랜드를 빼면 예측력이 절반 이하<br>(03_model)</span></div>
         </div>
         <p class="note">
-          <strong>교란의 문제:</strong> 가격과 브랜드가 함께 높지만, 관측 데이터에서는 브랜드가 <strong>소재·봉제·유통</strong>과
-          한 덩어리로 움직여 브랜드 이름이나 시각 단서만의 순수한 몫을 분리할 수 없습니다.
+          <strong>여기서 막힙니다.</strong> 브랜드는 소재·봉제·유통과 한 덩어리로 움직여서,
+          관측만으로는 <strong>브랜드 이름만의 몫을 떼어낼 수 없습니다.</strong>
         </p>
       </div>
     </div>
@@ -436,18 +413,16 @@
   </nav>
   <div class="body">
     <div class="stack" style="gap:4px">
-      <span class="qtag">Q3 알아낸 내용 · 1·2차 통합 36명 응답 분석 (04_experiment · 08_anchor)</span>
-      <h2>중심은 거의 그대로, 추정가의 ‘퍼짐’이 커졌다</h2>
+      <span class="qtag">Q3 · 설문 실험 36명</span>
+      <h2>중심은 그대로, 퍼짐이 커졌다</h2>
     </div>
     <div class="cols">
       <!-- 1차 응답 분포 SVG -->
       <div class="chart-box">
         <div class="chart-head">
           <div>
-            <div class="chart-title">1차 · 배경 톤 (22명) 추정가 분포</div>
-            <div class="chart-sub">점 하나가 한 사람. 아래쪽 B군이 양끝으로 벌어졌다</div>
+            <div class="chart-title">1차 · 배경 톤 (22명) — 점 하나가 한 사람</div>
           </div>
-          <span class="tag exp">실험</span>
         </div>
         <svg id="exp1-svg" viewBox="0 0 460 156" role="img" aria-label="1차 실험 A군과 B군의 추정가 분포 비교"></svg>
       </div>
@@ -460,13 +435,11 @@
         </table></div>
 
         <p class="note">
-          <strong>알아낸 내용:</strong> 중심은 1차에서 <strong>1,000원</strong>, 2차에서 <strong>0.5구간</strong> 움직이는 데 그쳤지만
-          퍼짐은 <strong>두 번 다 커졌습니다.</strong> 시각 단서는 가격을 일률적으로 끌어올리기보다
-          <strong>가격 해석의 폭을 넓힙니다.</strong>
+          단서는 가격을 끌어올리기보다 <strong>해석의 폭을 넓혔습니다.</strong>
         </p>
         <div class="limit-inline">
           <b>간단한 한계</b>
-          <span>표본이 작아(총 36명) 통합 신뢰구간이 0을 지납니다. 방향은 두 번 일치했지만 통계적 확정에는 더 큰 표본이 필요합니다.</span>
+          <span>36명은 작은 표본입니다. 방향은 두 번 일치했지만 확정에는 더 많은 응답이 필요합니다. (04_experiment · 08_anchor)</span>
         </div>
       </div>
     </div>
@@ -774,35 +747,15 @@
   </nav>
   <div class="body">
     <div class="stack" style="gap:4px">
-      <span class="qtag">STEP 5 · 최종 검증 및 운영 정책 (07g · 07h)</span>
-      <h2>30벌을 채우면 사다리는 4.73배로 실현되고, 할인은 주력에만 연다</h2>
+      <span class="qtag">STEP 5 · 검증과 할인 원칙 (07g · 07h)</span>
+      <h2>할인은 주력에만 연다</h2>
     </div>
     <div class="cols">
-      <div class="chart-box">
-        <div class="chart-head">
-          <div class="chart-title">목표 설계가 vs 30벌 실제 실현 중앙값 (07h)</div>
-          <div class="chart-sub">설계 3.93배 → 실현 4.73배</div>
+      <div class="stack">
+        <div class="stats">
+          <div class="stat"><b>3.93 → 4.73배</b><span>설계한 사다리가 30벌로 채워진 뒤 실현된 높이 (07h)</span></div>
         </div>
-        <svg viewBox="0 0 440 162" role="img" aria-label="설계 제안가와 라인업 실현 중앙값 비교">
-          <text class="ax-b" x="0" y="24">입문</text>
-          <rect class="bar-x d1" x="50" y="10" width="80" height="12" rx="2" fill="#5a5a5e"/>
-          <text class="ax" x="136" y="20">설계 305</text>
-          <rect class="bar-x d2" x="50" y="24" width="75" height="12" rx="2" fill="#5b9bd5"/>
-          <text class="ax-b" x="131" y="34">실현 287.5</text>
-
-          <text class="ax-b" x="0" y="72">주력</text>
-          <rect class="bar-x d2" x="50" y="58" width="206" height="12" rx="2" fill="#5a5a5e"/>
-          <text class="ax" x="262" y="68">설계 790</text>
-          <rect class="bar-x d3" x="50" y="72" width="198" height="12" rx="2" fill="#5b9bd5"/>
-          <text class="ax-b" x="254" y="82">실현 758</text>
-
-          <text class="ax-b" x="0" y="120">상징</text>
-          <rect class="bar-x d3" x="50" y="106" width="313" height="12" rx="2" fill="#5a5a5e"/>
-          <text class="ax" x="369" y="116">설계 1,200</text>
-          <rect class="bar-x d4" x="50" y="120" width="355" height="12" rx="2" fill="#2997ff"/>
-          <text class="vs" x="56" y="150">실현 1,360 — 상징 칸만 설계보다 높다</text>
-        </svg>
-        <p class="small">
+        <p class="note">
           30벌로는 상징 칸에 신발·가방을 많이 깔 수 없어 아우터 쪽으로 끌려갑니다.
           그래도 사다리는 <strong>ACNE와 RICK OWENS 사이</strong>에 그대로 들어갑니다.
         </p>
@@ -833,12 +786,12 @@
         </div>
 
         <div class="reason-box">
-          <strong>할인 원칙:</strong> <b>입문과 상징의 정가는 방어하고, 주력에만 할인을 엽니다.</b>
-          동급군 7개가 실제로 그렇게 하고 있고, 시장 전체보다도 상징 칸을 덜 깎습니다.
+          <b>입문과 상징의 정가는 방어하고, 주력에만 할인을 엽니다.</b>
+          동급군 7개가 실제로 그렇게 하고 있습니다.
         </div>
         <div class="limit-inline">
           <b>간단한 한계</b>
-          <span>2023-11-17 단일 스냅샷 관측 기반의 가격 설계안이며 판매량 예측은 포함되지 않습니다.</span>
+          <span>2023-11-17 단일 스냅샷 기반 설계안이며, 판매량 예측은 들어 있지 않습니다.</span>
         </div>
       </div>
     </div>
@@ -870,22 +823,18 @@
       <div class="flow-step">
         <i>1 · 주제</i>
         <b>이 옷, 얼마일까요?</b>
-        <span>값을 짐작하기 어려운 옷이 매대에 늘 올라와 있다</span>
       </div>
       <div class="flow-step">
         <i>2 · 궁금한 점</i>
         <b>격차 · 사다리 · 단서</b>
-        <span>가격은 어떻게 배치돼 있고, 시각 단서는 인식을 움직이는가</span>
       </div>
       <div class="flow-step">
         <i>3 · 관측 &amp; 실험</i>
         <b>구조와 단서 확인</b>
-        <span>가격은 세 칸의 계단이고, 단서는 해석의 폭을 넓혔다</span>
       </div>
       <div class="flow-step" style="border-color:rgba(41,151,255,.45)">
         <i>4 · ATELIER NOON</i>
         <b>305 · 790 · 1,200 USD</b>
-        <span>세 칸 가격과 30벌 구성을 전부 실측 중앙값으로 세웠다</span>
       </div>
     </div>
     <div class="ref-grid">
